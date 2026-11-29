@@ -554,6 +554,62 @@ BOOKS = {
          ('miata', 'Mazda MX-5 Miata Trivia', 'miata/miata-ebook-cover.jpg')],
    when='Coming soon',
    soon_line=('Printed and proofread, in the last checks before release \u00b7 paperback and Kindle, worldwide from Amazon')),
+ 'mr2': dict(
+   title_raw='MR2 Trivia & Fun Facts', short='MR2 Trivia', book='mr2', aplus='mr2/v2',
+   pitch=("It began as a project for a car that was fun to drive and cheap to run, and not necessarily a "
+          "sports car. It ended in 2007, after three generations: a light coupe with the engine behind the "
+          "seats, a rounder turbocharged car with a reputation for biting, and a small roadster that weighed "
+          "under a ton. Ninety verified questions across ten parts &mdash; a supercharger on a clutch, a "
+          "suspension fix after snap-oversteer reports, a 211 mph record and an oil habit the facelift did "
+          "not cure."),
+   parts=[('A Run-About with a Plan.', 'From a design project to the Tokyo show, 1976 to 1984'),
+          ('The First Generation.', 'The W10, borrowed engine and all'),
+          ('The Supercharger.', 'The 4A-GZE, the T-bar roof and the facelift'),
+          ('The Mid-Engine Club.', 'Rivals, awards and a rally car that never raced'),
+          ('A Bigger, Rounder Car.', 'The second generation, 1989 to 1993'),
+          ('Two Litres and a Turbo.', 'The 3S-GTE on the road and the track'),
+          ('The Snap-Oversteer Years.', 'What changed in 1992, and what five revisions did'),
+          ('Specials, Records and a V8.', 'Tuning kits, a convertible and a 211 mph run'),
+          ('The Roadster.', 'The third generation, 1997 to 2007'),
+          ('The End and the Next One.', 'Farewell editions and what came after')],
+   quiz=dict(top='Q20  &middot;  PART 3  &middot;  THE SUPERCHARGER',
+             q='What made sure the supercharger was driven only when it was needed?',
+             opts=['An electromagnetic clutch', 'A vacuum-operated valve', 'A wastegate', 'A thermostat'], correct=0,
+             reveal=("An electromagnetic clutch. A belt drove the supercharger, but the clutch engaged it only "
+                     "when needed, which helped fuel economy.")),
+   also=[('celica', 'Celica Trivia', 'celica/celica-ebook-cover.jpg'),
+         ('ae86', 'AE86 Trivia', 'ae86/ae86-ebook-cover.jpg'),
+         ('supra', 'Toyota Supra Trivia', 'supra/supra-ebook-cover.jpg'),
+         ('nsx', 'NSX Trivia', 'nsx/nsx-ebook-cover.jpg')],
+   when='Coming soon',
+   soon_line=('Printed and proofread, in the last checks before release · paperback and Kindle, worldwide from Amazon')),
+ 'integra': dict(
+   title_raw='Integra Trivia & Fun Facts', short='Integra Trivia', book='integra', aplus='integra/v2',
+   pitch=("It began as the sportier cousin of a small hatchback called the Quint. Four years later it carried "
+          "the first variable-valve engine its maker ever built. In 1995 it got a Type R that magazines "
+          "called the best front-wheel-drive car ever made. In 2006 it was cancelled, and sixteen years later "
+          "it came back. Ninety verified questions across ten parts &mdash; the spider eyes, the "
+          "hand-polished ports, the car thieves who liked it and the touring-car titles it won."),
+   parts=[("The Quint's Successor.", 'A liftback with a twin-cam engine, 1985 to 1989'),
+          ('The Cam Lobes.', 'The first engine with a second set of cam lobes'),
+          ('The Hardtop and the GS-R.', 'A new four-door body, 1989 to 1993'),
+          ('Spider Eyes.', 'Four headlights, a second chance, 1993 to 2001'),
+          ('Trim Letters.', 'RS, LS, SE, GS, GS-R and a car thieves liked'),
+          ('The Type R.', 'A hand-built engine and 8,600 rpm'),
+          ('Spec R.', 'Revisions, stopwatches and the magazines'),
+          ('A New Name.', 'A new engine family, a last 450 cars'),
+          ('Racing and Trophies.', 'Touring-car titles and a safety car'),
+          ('The Comeback.', 'A name back after sixteen years, 2021 to 2026')],
+   quiz=dict(top='Q20  &middot;  PART 3  &middot;  THE HARDTOP AND THE GS-R',
+             q='What made the saloon look like a hardtop?',
+             opts=['It had no B-pillar', 'It had a very low roof', 'It had no rear doors', 'Its doors had no window frames'], correct=3,
+             reveal=("Its doors had no window frames. It was only styled as a hardtop and kept the B-pillar.")),
+   also=[('prelude', 'Prelude Trivia', 'prelude/prelude-ebook-cover.jpg'),
+         ('nsx', 'NSX Trivia', 'nsx/nsx-ebook-cover.jpg'),
+         ('civic', 'Civic Type R Trivia', 'civic-type-r/civic-type-r-ebook-cover.jpg'),
+         ('s2000', 'S2000 Trivia', 's2000/s2000-ebook-cover.jpg')],
+   when='Coming soon',
+   soon_line=('Printed and proofread, in the last checks before release · paperback and Kindle, worldwide from Amazon')),
 }
 
 
