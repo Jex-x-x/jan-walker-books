@@ -12,6 +12,7 @@ from PIL import Image
 from fontTools.ttLib import TTFont
 
 K = Path('/Users/jexxx/autopapyrus-kdp')
+KB = Path('/Users/jexxx/kdp/books')
 KC = Path('/Users/jexxx/kdp/books/corvette/premium')
 DEPLOY = K / 'site' / '_deploy'
 OUT = DEPLOY / 'premium'
@@ -19,6 +20,12 @@ FONTS = K / 'covers' / 'fonts' / 'ofl' / 'static'
 
 # slug (адрес /premium/<slug>/), папка издания, название, подзаголовок, ASIN твёрдой, страница стандартной книги, крючок
 BOOKS = [
+ dict(slug='gt40', d=KB/'gt40/premium', pre='gt40', title='GT40', asin='B0HTC55HXQ', std=None, q=120, new=True,
+      sub="What You Probably Didn't Know About the Car Built to Win Le Mans",
+      hook='It began with a failed deal and an angry boss, and finished first, second and third at Le Mans.'),
+ dict(slug='viper', d=KB/'viper/premium', pre='viper', title='Viper', asin='B0HTCDZ6LL', std=None, q=120, new=True,
+      sub="What You Probably Didn't Know About the American V10 Sports Car",
+      hook='The first car had no door handles, and Britain sold it under another name.'),
  dict(slug='911', d=K/'p911/premium', pre='p911', title='Porsche 911', asin='B0HSVN115H', std=None, q=120, new=True,
       sub="What You Probably Didn't Know About the Rear-Engined Sports Car",
       hook='It was meant to be the 901, until a French carmaker objected.'),
