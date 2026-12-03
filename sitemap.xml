@@ -76,4 +76,6 @@
   <url><loc>https://janwalkerbooks.com/premium/wrx/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://janwalkerbooks.com/premium/gwagon/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://janwalkerbooks.com/premium/pajerosport/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://janwalkerbooks.com/books/camaro/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://janwalkerbooks.com/books/350z/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>
