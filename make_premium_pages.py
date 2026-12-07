@@ -20,6 +20,12 @@ FONTS = K / 'covers' / 'fonts' / 'ofl' / 'static'
 
 # slug (адрес /premium/<slug>/), папка издания, название, подзаголовок, ASIN твёрдой, страница стандартной книги, крючок
 BOOKS = [
+ dict(slug='charger', d=KB/'charger/premium', pre='charger', title='Charger', asin='B0HV2YN3LV', std=None, q=120, new=True,
+      sub="What You Probably Didn't Know About the Muscle Car That Flopped, Grew Wings and Became a TV Star",
+      hook='The muscle car that flopped, grew wings and became a TV star.'),
+ dict(slug='challenger', d=KB/'challenger/premium', pre='challenger', title='Challenger', asin='B0HV33814W', std=None, q=120, new=True,
+      sub="What You Probably Didn't Know About the Pony Car That Came Late, Went Away and Came Back with a Demon",
+      hook='It came late, went away, and came back with a Demon.'),
  dict(slug='gt40', d=KB/'gt40/premium', pre='gt40', title='GT40', asin='B0HTC55HXQ', std=None, q=120, new=True,
       sub="What You Probably Didn't Know About the Car Built to Win Le Mans",
       hook='It began with a failed deal and an angry boss, and finished first, second and third at Le Mans.'),
