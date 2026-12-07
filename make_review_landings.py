@@ -6,7 +6,8 @@ import make_premium_pages as m
 
 # путь из QR в книге → (слаг /premium/, ASIN твёрдой)
 LAND = {'p911': ('911', 'B0HSVN115H'), 'corvette': ('corvette', 'B0HSSSMJ4F'), 'gt40': ('gt40', 'B0HTC55HXQ'),
-        'viper': ('viper', 'B0HTCDZ6LL'), 'z32': ('300zx', 'B0HQ5DSC9X')}
+        'viper': ('viper', 'B0HTCDZ6LL'), 'z32': ('300zx', 'B0HQ5DSC9X'),
+        'charger': ('charger', 'B0HV2YN3LV'), 'challenger': ('challenger', 'B0HV33814W')}
 JS = '''<script>
 (function(){var ASIN="%s",HOME="com";
 var REG={US:'com',GB:'co.uk',DE:'de',AT:'de',CH:'de',FR:'fr',BE:'fr',ES:'es',IT:'it',NL:'nl',PL:'pl',SE:'se',AU:'com.au',NZ:'com.au',CA:'ca',JP:'co.jp',BR:'com.br',MX:'com.mx',IN:'in'};
@@ -17,7 +18,7 @@ var a=document.getElementById('rv');a.href='https://www.amazon.'+d+'/dp/'+ASIN+'
 </script>'''
 for path, (slug, asin) in LAND.items():
     b = next(x for x in m.BOOKS if x['slug'] == slug) if False else None
-    title = {'911': 'Porsche 911', 'corvette': 'Corvette', 'gt40': 'GT40', 'viper': 'Viper', '300zx': '300ZX'}[slug]
+    title = {'911': 'Porsche 911', 'corvette': 'Corvette', 'gt40': 'GT40', 'viper': 'Viper', '300zx': '300ZX', 'charger': 'Charger', 'challenger': 'Challenger'}[slug]
     head = m.HEAD.format(title=f'{title} Trivia & Fun Facts: leave a review — Jan Walker', css=m.CSS, path=f'/books/{path}/', ogt='website',
                          desc='Read it? One honest sentence helps the next reader find this book.', img=f'/premium/img/{slug}/front.jpg',
                          extra='<meta name="robots" content="noindex">\n')
