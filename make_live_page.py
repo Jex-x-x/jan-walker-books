@@ -37,3 +37,8 @@ s = s.replace('Coming soon on Amazon — or <a href="/#quiz">',
 page.write_text(s)
 left = s.count('Coming soon')
 print(f'{slug}: paperback {pb_asin}, kindle {kdl_asin}, осталось «Coming soon»: {left}')
+
+# 4. кнопка отзыва: на неё ведёт QR из напечатанной книги (11.12: 21 страница осталась без неё)
+import subprocess
+subprocess.run([sys.executable, 'make_review_block.py'], check=True, stdout=subprocess.DEVNULL)
+assert '<section id="review">' in page.read_text(), 'блок отзыва не вставился'

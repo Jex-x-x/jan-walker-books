@@ -14,7 +14,8 @@ var REG={US:'com',GB:'co.uk',DE:'de',AT:'de',CH:'de',FR:'fr',BE:'fr',ES:'es',IT:
 var LNG={de:'de',fr:'fr',es:'es',it:'it',nl:'nl',pl:'pl',sv:'se',ja:'co.jp',pt:'com.br'};
 var d=HOME;try{var l=(navigator.languages&&navigator.languages[0])||navigator.language||'',p=l.split('-');
 if(p[1]&&REG[p[1].toUpperCase()])d=REG[p[1].toUpperCase()];else if(LNG[p[0]])d=LNG[p[0]];}catch(e){}
-var a=document.getElementById('rv');a.href='https://www.amazon.'+d+'/dp/'+ASIN+'#customerReviews';a.textContent='Leave a review on amazon.'+d;})();
+var a=document.getElementById('rv');a.href='https://www.amazon.'+d+'/dp/'+ASIN+'#customerReviews';a.textContent='Leave a review on amazon.'+d;
+if(location.search.indexOf('r=1')!==-1){var send=function(){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'qr'+location.pathname.replace(/\\/$/,''),title:'QR из книги',event:true});else setTimeout(send,1200)};send()}})();
 </script>'''
 for path, (slug, asin) in LAND.items():
     b = next(x for x in m.BOOKS if x['slug'] == slug) if False else None
