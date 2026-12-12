@@ -20,7 +20,7 @@ section = f'''<section id="premium">
   <div class="wrap">
     <div class="sec-head rv">
       <div class="kicker">Trivia &amp; Fun Facts · Premium Editions</div>
-      <h2>Premium Editions. A series of its own.</h2>
+      <h2>Premium Editions, a series of its own</h2>
       <div class="rule"></div>
       <p class="sub">Full-colour matte hardcovers with a full-page image opening every part. Fourteen editions, each with its own page.</p>
     </div>

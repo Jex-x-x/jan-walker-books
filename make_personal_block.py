@@ -33,7 +33,7 @@ def book_block(slug, v):
   <div class="wrap">
     <div class="sec-head" style="text-align:center">
       <div class="kicker">Personal Edition</div>
-      <h2>Give it with their name on the cover.</h2>
+      <h2>Give it with their name on the cover</h2>
       <div class="rule" style="margin-left:auto;margin-right:auto"></div>
     </div>
     <div class="pe">
@@ -53,7 +53,7 @@ def home_block(cars):
   <div class="wrap">
     <div class="sec-head rv" style="text-align:center">
       <div class="kicker">Personal Editions</div>
-      <h2>A trivia book with their name on it.</h2>
+      <h2>A trivia book with their name on it</h2>
       <div class="rule" style="margin-left:auto;margin-right:auto"></div>
       <p class="sub">Name on the cover badge, your message on the title page, their own IQ certificate inside. Printed to order.</p>
     </div>

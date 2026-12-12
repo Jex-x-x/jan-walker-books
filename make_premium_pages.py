@@ -287,13 +287,13 @@ def detail(b, i):
 </div>
 <section class="s" id="inside">
   <div class="kick">Inside the book</div>
-  <h2>{b["n"]} parts. {q} questions.</h2>
+  <h2>{b["n"]} parts, {q} questions</h2>
   {about}
   <div class="parts">{parts}</div>
 </section>
 <section class="s spread">
   <div class="kick">A page from the book</div>
-  <h2>Every part opens like this.</h2>
+  <h2>Every part opens like this</h2>
   <p class="lede">The full-page image, then the introduction and the questions. Each answer begins directly beneath its question.</p>
   <img src="/premium/img/{b["slug"]}/spread.jpg" alt="Hardcover spread of {esc(b["title"])} Trivia: a full-page image opening Part Two beside a page of questions" loading="lazy">
 </section>

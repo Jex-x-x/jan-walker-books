@@ -47,7 +47,7 @@ section = f'''<section id="hardcover">
   <div class="wrap">
     <div class="sec-head" style="text-align:center">
       <div class="kicker">Hardcover edition</div>
-      <h2>Also in hardcover.</h2>
+      <h2>Also in hardcover</h2>
       <div class="rule" style="margin-left:auto;margin-right:auto"></div>
       <p class="sub" style="margin-left:auto;margin-right:auto">The same ninety verified questions in a full-colour, matte-finish hardcover — and every part opens with its own full-page image.</p>
     </div>

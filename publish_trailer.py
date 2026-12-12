@@ -42,7 +42,7 @@ for slug in sys.argv[1:]:
     s2 = re.sub(r'<video class="(?:vertical|wide)"', '<video class="wide"', s)
     s2 = re.sub(r'(<video class="wide"[^>]*poster=")[^"]+(")', rf'\g<1>/video/{pname}\g<2>', s2)
     s2 = re.sub(r'(<source src=")[^"]+(" type="video/mp4">)', rf'\g<1>/video/{vname}\g<2>', s2)
-    s2 = re.sub(r'<h2>The \d+-second tour\.</h2>', f'<h2>The {round(d/5)*5:.0f}-second tour.</h2>', s2)
+    s2 = re.sub(r'<h2>The \d+-second tour\.?</h2>', f'<h2>The {round(d/5)*5:.0f}-second tour</h2>', s2)
     if s2 == s:
         print(f'…  {slug}: страница уже такая')
     else:

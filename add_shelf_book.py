@@ -57,9 +57,9 @@ WORDS = {14:'Fourteen',15:'Fifteen',16:'Sixteen',17:'Seventeen',18:'Eighteen',19
          31:'Thirty-one',32:'Thirty-two',33:'Thirty-three',34:'Thirty-four',35:'Thirty-five',36:'Thirty-six',37:'Thirty-seven',38:'Thirty-eight'}
 i = s.index('const CARS = ['); j = s.index('];', i)
 n = s[i:j].count("slug: '")
-m = re.search(r'<h2>The garage\. (\w+(?:-\w+)?) machines\.</h2>', s)
-if m and WORDS.get(n) and m.group(1) != WORDS[n]:
-    s = s[:m.start()] + f'<h2>The garage. {WORDS[n]} machines.</h2>' + s[m.end():]
+m = re.search(r'<h2>The garage[.,] (\w+(?:-\w+)?) machines\.?</h2>', s)
+if m and WORDS.get(n) and m.group(1).lower() != WORDS[n].lower():
+    s = s[:m.start()] + f'<h2>The garage, {WORDS[n].lower()} machines</h2>' + s[m.end():]
     print(f'заголовок полки: {m.group(1)} → {WORDS[n]} machines')
 elif not m:
     print('⚠ заголовок полки не найден — проверь руками')
