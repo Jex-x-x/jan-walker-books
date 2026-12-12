@@ -73,8 +73,9 @@ def put(path, block, anchor):
 h = (D / 'index.html').read_text(encoding='utf-8')
 cars = h[h.index('const CARS'):]; cars = cars[:cars.index('];')]
 names = {s: re.sub(r'\s*Trivia$', '', t) for s, t in re.findall(r"slug:\s*'([^']+)',\s*t:\s*['\"]([^'\"]+)", cars)}
+ALIAS = {'civic-type-r': 'civic'}   # страница книги на сайте называется иначе, чем ключ листинга
 for slug, v in L.items():
-    p = D / 'books' / slug / 'index.html'
+    p = D / 'books' / ALIAS.get(slug, slug) / 'index.html'
     if p.exists(): put(p, book_block(slug, v), '<section id="review">')
     else: print('нет страницы книги', slug)
 put(D / 'index.html', home_block(names), '<section id="family">')
