@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Personal Edition на сайте (Ян 12.12.2026): блок на страницах книг и карточка на главной.
-Источник: ~/kdp/books/personal_book/etsy/listings.json (slug -> {etsy, price_eur, live}); конвейер персональной
+Источник: /Users/jexxx/janwalker-etsy/personal_book/etsy/listings.json (slug -> {etsy, price_eur, live}); конвейер персональной
 книги дописывает строку после каждого объявления. Идемпотентно: блоки между <!--personal--> и <!--/personal-->.
 Цену и сроки доставки не пишем; слов «free» нет. Клик по кнопке = событие GoatCounter personal-etsy-<slug>.
 Запуск: python3 make_personal_block.py   (потом check_review.py, коммит, push)"""
@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image
 
 D = Path(__file__).parent
-SRC = D.parent.parent / 'personal_book'
+SRC = Path('/Users/jexxx/janwalker-etsy/personal_book')   # переехало 14.12
 L = json.loads((SRC / 'etsy' / 'listings.json').read_text(encoding='utf-8'))
 L = {k: v for k, v in L.items() if not k.startswith('_')}
 SHOP = 'https://www.etsy.com/shop/JanWalkerStore'
