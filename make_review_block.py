@@ -26,17 +26,17 @@ STORES = [('com', 'United States'), ('co.uk', 'United Kingdom'), ('de', 'Deutsch
           ('co.jp', '日本'), ('com.br', 'Brasil'), ('com.mx', 'México'), ('in', 'India')]
 
 T = {
-    'en': dict(kicker='Already read it?', h2='Tell the next reader.',
+    'en': dict(kicker='Already read it?', h2='Tell the next reader',
                body="One honest sentence about the part you enjoyed helps this book more than any "
-                    "amount of advertising. Found an error? That matters even more — corrections "
-                    "reach the next edition.",
+                    "amount of advertising. Found an error? That matters even more — write to "
+                    '<a href="mailto:hello@janwalkerbooks.com">hello@janwalkerbooks.com</a> and it reaches the next edition.',
                btn='Leave a review on', more='Bought it in another store?'),
-    'de': dict(kicker='Schon gelesen?', h2='Sagen Sie es dem nächsten Leser.',
+    'de': dict(kicker='Schon gelesen?', h2='Sagen Sie es dem nächsten Leser',
                body="Ein ehrlicher Satz darüber, was Ihnen gefallen hat, hilft diesem Buch mehr als "
                     "jede Werbung. Einen Fehler gefunden? Das zählt noch mehr — Korrekturen kommen "
                     "in die nächste Auflage.",
                btn='Rezension schreiben auf', more='Woanders gekauft?'),
-    'es': dict(kicker='¿Ya lo has leído?', h2='Cuéntaselo al siguiente lector.',
+    'es': dict(kicker='¿Ya lo has leído?', h2='Cuéntaselo al siguiente lector',
                body="Una frase honesta sobre la parte que más te gustó ayuda a este libro más que "
                     "cualquier anuncio. ¿Has encontrado un error? Eso importa aún más: las "
                     "correcciones llegan a la siguiente edición.",

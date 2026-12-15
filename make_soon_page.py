@@ -16,7 +16,7 @@ from pathlib import Path
 from PIL import Image
 
 KDP = Path('/Users/jexxx/autopapyrus-kdp')
-DEPLOY = KDP / 'site' / '_deploy'
+DEPLOY = Path(__file__).resolve().parent          # после переезда 14.12 сайт в ~/kdp/marketing/site/_deploy
 SRC = DEPLOY / 'books' / 'gti' / 'index.html'      # донор: та же комплектация, вертикальный ролик
 
 DONOR = dict(
@@ -612,6 +612,8 @@ BOOKS = {
    soon_line=('Printed and proofread, in the last checks before release · paperback and Kindle, worldwide from Amazon')),
  'camaro': dict(**{'title_raw': 'Camaro Trivia & Fun Facts', 'short': 'Camaro Trivia', 'book': 'camaro', 'aplus': 'camaro/v2', 'pitch': 'It was announced to journalists by a society for getting rid of panthers, and its name came, so the story goes, out of an old French and English dictionary. Ninety verified questions across ten parts &mdash; RS, SS and the code called Z/28, the all-aluminium 427, the IROC-Z years, the comeback and the last cars of 2023.', 'parts': [('The Society Against Panthers.', 'Telegrams and a secret codename, 1965–1966'), ('RS, SS and a Code Called Z/28.', 'The first model year, 1967'), ('Penske, COPO and the All-Aluminium 427.', 'Racing and back-door orders, 1968–1969'), ('Longer, Lower and Nearly Cancelled.', 'Strikes, fuel crisis and a record sales year, 1970–1981'), ('Hatchbacks and the IROC-Z.', 'Fuel injection and a racing name, 1982–1992'), ('Plastic Panels and Aluminium V8s.', 'The Canadian-built generation and its farewell, 1993–2002'), ('Back from the Dead.', 'A concept car comes to life, 2006–2015'), ('The Sixth and Last.', 'Lighter, faster and then gone, 2016–2024'), ('Racing on Three Continents.', 'Trans-Am, Australia, Daytona and a stock car at Le Mans'), ('Pace Cars, Film Stars and Special Editions.', 'The Camaro at the front of the field and on the screen')], 'quiz': {'top': 'Q1  &middot;  PART 1  &middot;  THE SOCIETY AGAINST PANTHERS', 'q': 'What codename did the press use for Chevrolet&rsquo;s Mustang rival before it was announced?', 'opts': ['Panther', 'Cougar', 'Puma', 'Wildcat'], 'correct': 0, 'reveal': 'Panther &mdash; reports about it ran before the launch.'}, 'also': [('supra', 'Toyota Supra Trivia', 'supra/supra-ebook-cover.jpg'), ('350z', '350Z Trivia', '350z/350z-ebook-cover.jpg'), ('miata', 'MX-5 Miata Trivia', 'miata/miata-ebook-cover.jpg'), ('s2000', 'S2000 Trivia', 's2000/s2000-ebook-cover.jpg')], 'when': 'Coming soon', 'soon_line': 'Printed and proofread, in the last checks before release · paperback and Kindle, worldwide from Amazon'}),
  '350z': dict(**{'title_raw': '350Z Trivia & Fun Facts', 'short': '350Z Trivia', 'book': '350z', 'aplus': '350z/v2', 'pitch': 'For several years there was no new Z to buy. Then came an orange concept built in a hurry, a promise from the man hired to rescue the company, and a two-seater with a 3.5-litre V6. Ninety verified questions across ten parts &mdash; the original it had to live up to, the HR engine, the Nismo editions, racing, drifting and films.', 'parts': [('The Gap and the Comeback.', 'How the Z returned, 1996–2001'), ('The Car It Had to Live Up To.', 'The first Z, from 1969'), ('Shape and Skeleton.', 'Design studio and platform'), ('Three and a Half Litres.', 'The VQ35DE engine'), ('On Sale.', 'Trims, prices and the open car, 2002–2005'), ('Facelift and High Revs.', '2006–2008'), ('Limited and Sharpened.', 'Anniversary cars and Nismo versions'), ('On the Circuit.', 'Super GT and club racing'), ('Sideways and On Screen.', 'Drifting, speed trials, films and games'), ('Verdicts and Successors.', 'Awards, criticism and what came next')], 'quiz': {'top': 'Q4  &middot;  PART 1  &middot;  THE GAP AND THE COMEBACK', 'q': 'How many cylinders did the 1999 concept&rsquo;s engine have?', 'opts': ['Four', 'Six', 'Eight', 'Three'], 'correct': 0, 'reveal': 'Four &mdash; a 2.4-litre unit, not the six that Z fans expected.'}, 'also': [('z32', '300ZX Trivia', 'z32/z32-ebook-cover.jpg'), ('camaro', 'Camaro Trivia', 'camaro/camaro-ebook-cover.jpg'), ('skyline', 'Skyline GT-R Trivia', 'skyline/skyline-ebook-cover.jpg'), ('supra', 'Toyota Supra Trivia', 'supra/supra-ebook-cover.jpg')], 'when': 'Coming soon', 'soon_line': 'Printed and proofread, in the last checks before release · paperback and Kindle, worldwide from Amazon'}),
+ '944': dict(**{'title_raw': 'Porsche 944 Trivia & Fun Facts', 'short': '944 Trivia', 'book': '944', 'aplus': '944/v2', 'pitch': 'Its engine was, in essence, half of a V8. The design it grew from was first ordered by Volkswagen and then handed back, and the new four was tried out at Le Mans before it reached a showroom. Ninety verified questions across ten parts &mdash; the 924, the balance shafts, the Turbo, the sixteen-valve cars, cabriolets, Cup racing and the 968.', 'parts': [('The Car That Was Handed Back.', 'A joint project, a cancellation and a buy-back, 1972–1975'), ('Water in the Radiator.', 'The 924, the car the 944 grew out of, 1976–1980'), ('Rehearsal at Le Mans.', 'Carrera GT and the prototype with a new engine, 1980–1981'), ('Half of a V8.', 'The engine that made the 944'), ('The Road Car.', 'Wide arches and even balance, 1982–1989'), ('Boost.', 'The 944 Turbo and the Turbo S, 1986–1991'), ('Sixteen Valves.', 'The 944 S and S2'), ('Roofs Off and Rarities.', 'Cabriolets, a tuner&rsquo;s turbo and short runs'), ('On the Track.', 'Cup racing, club racing and the long afterlife'), ('The Last of the Line.', 'The 968, 1992–1995')], 'quiz': {'top': 'Q29  &middot;  PART 4  &middot;  HALF OF A V8', 'q': 'The 944 engine was in essence half of which other Porsche engine?', 'opts': ['The 928&rsquo;s V8', 'The 911&rsquo;s flat six', 'The 917&rsquo;s flat twelve', 'The 914&rsquo;s flat four'], 'correct': 0, 'reveal': 'The V8 of the 928 &mdash; though very few parts were actually interchangeable.'}, 'also': [('boxster', 'Boxster Trivia', 'boxster/final/boxster-ebook-cover.jpg'), ('e30', 'BMW E30 Trivia', 'e30/final/e30-ebook-cover.jpg'), ('z3', 'BMW Z3 Trivia', 'z3/final/z3-ebook-cover.jpg'), ('etype', 'E-Type Trivia', 'etype/final/etype-ebook-cover.jpg')], 'allow': ['Volkswagen'], 'when': 'Coming soon', 'soon_line': 'Printed and proofread, in the last checks before release · paperback and Kindle, worldwide from Amazon'}),
+ 'bronco': dict(**{'title_raw': 'Bronco Trivia & Fun Facts', 'short': 'Bronco Trivia', 'book': 'bronco', 'aplus': 'bronco/v2', 'pitch': 'It began as a short, square off-roader meant to take on the Jeep. It raced in the Mexican desert, grew to the size of a pickup and came back after a quarter of a century with doors that lift off. Ninety verified questions across ten parts &mdash; the clay models, the Baja Broncos, Project Shorthorn, the four-door conversions, the cars that never were and the return.', 'parts': [('A New Kind of Horse.', 'From clay models to the showroom, 1963–1965'), ('Flat Glass and Straight Bumpers.', 'The shape and the first engines, 1966'), ('Sport, Ranger and Long Options.', 'Parts, trims and changes, 1966–1977'), ('Dust of Baja.', 'Stroppe, Holman-Moody and the long desert races'), ('Project Shorthorn.', 'The Bronco grows up, 1973–1979'), ('Lighter, Then Stronger.', 'The third generation, 1980–1986'), ('The Last Full-Size Years.', 'Fourth and fifth generations, 1987–1996'), ('Four Doors and a Freeway.', 'The Centurion conversions'), ('Broncos That Never Were.', 'Show cars, prototypes and cancelled returns'), ('The Return.', 'After a quarter of a century, 2020 onwards')], 'quiz': {'top': 'Q64  &middot;  PART 8  &middot;  FOUR DOORS AND A FREEWAY', 'q': 'What was the four-door aftermarket full-size Bronco called?', 'opts': ['Regency Brave', 'Stroppe Wagon', 'Prairie Master', 'Centurion Classic'], 'correct': 3, 'reveal': 'The Centurion Classic &mdash; offered until the end of Bronco production in 1996.'}, 'also': [('wrangler', 'Jeep Wrangler Trivia', 'wrangler/final/wrangler-ebook-cover.jpg'), ('4runner', '4Runner Trivia', '4runner/final/4runner-ebook-cover.jpg'), ('f150', 'F-150 Trivia', 'f150/final/f150-ebook-cover.jpg'), ('landcruiser', 'Land Cruiser Trivia', 'landcruiser/final/landcruiser-ebook-cover.jpg')], 'when': 'Coming soon', 'soon_line': 'Printed and proofread, in the last checks before release · paperback and Kindle, worldwide from Amazon'}),
 }
 
 
@@ -627,7 +629,8 @@ def build(slug):
     cfg = BOOKS[slug]
     title = cfg['title_raw'].replace('&', '&amp;')
     s = SRC.read_text()
-    donor_ver = re.search(rf"/video/{DONOR['slug']}-promo-(\d+)\.mp4", s).group(1)
+    dv = re.search(rf"/video/{DONOR['slug']}-promo-(\d+)\.mp4", s)
+    donor_ver = dv.group(1) if dv else None      # 15.12 у донора ролик «листаем книгу», ставится потом publish_book_video.py
 
     # 1. картинки: герой 640 + четыре соседа 300
     blobs = list(re.finditer(r'data:image/jpeg;base64,[A-Za-z0-9+/=]+', s))
@@ -639,7 +642,7 @@ def build(slug):
 
     # 2. ролик: вертикальный мастер, версионное имя по размеру, постер с финальным кадром
     mp4 = KDP / 'video' / 'out' / f"{cfg['book']}-quiz-vertical.mp4"
-    if not mp4.exists():
+    if not mp4.exists() or not donor_ver:
         # Ролика ещё нет (будет после выхода книги): секцию трейлера убираем, чтобы не показывать видео донора.
         tr = re.search(r'<section id="trailer">.*?</section>\n\n', s, re.S)
         assert tr, 'секция трейлера донора не найдена'
@@ -666,7 +669,7 @@ def build(slug):
     apd = DEPLOY / 'aplus' / slug
     apd.mkdir(parents=True, exist_ok=True)
     for n, key, wmax in [(1, 'hero', 970), (5, 'gift', 700), (6, 'author', 700)]:
-        im = Image.open(KDP / 'aplus-batch' / 'out' / cfg['aplus'] / f'module{n}_{key}.png').convert('RGB')
+        im = Image.open(Path('/Users/jexxx/kdp/tools/aplus-batch/out') / cfg['aplus'] / f'module{n}_{key}.png').convert('RGB')
         if im.width > wmax:
             im = im.resize((wmax, round(im.height * wmax / im.width)), Image.LANCZOS)
         im.save(apd / f'{n}.jpg', 'JPEG', quality=82, optimize=True, progressive=True)
@@ -745,6 +748,7 @@ def build(slug):
     if sc:
         s = s[:sc.start()] + s[sc.end():]
 
+    s = re.sub(r'<!--personal-->.*?<!--/personal-->\n?', '', s, flags=re.S)   # блок Personal Edition донора; свой ставит make_personal_block.py
     # следов донора не осталось нигде, кроме карточек соседей
     old_also = re.search(r'<div class="also">.*?</div></a></div>', s, re.S).group(0)
     cards = '\n'.join(f'<a href="/books/{sl}/"><img src="{nb}" alt="{nm} cover"><div class="t">{nm}</div></a>'
