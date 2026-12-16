@@ -70,7 +70,7 @@ BOOKS = {
     '4runner':   ('Toyota 4Runner Trivia', 'Toyota 4Runner Trivia & Fun Facts', CARS_SERIES, 'B0H41QVRGC', 'B0H3TFKQBL',
                   'Fifteen model years on one chassis — the longest single-generation run of any modern midsize SUV, and a cult formed around the receipt. Ninety verified questions from truck-topper origins to TRD Pro.'),
     'tundra':    ('Toyota Tundra Trivia', 'Toyota Tundra Trivia & Fun Facts', CARS_SERIES, 'B0H49SCLH2', 'B0H47VPLRH',
-                  'The 5.7 V8 that launched at 381 hp in 2007 and ran nearly unchanged for thirteen years while rivals kept blinking. Ninety verified questions about Toyota’s full-size gamble that paid off.'),
+                  'The 5.7 V8 that launched at 381 hp in 2007 and ran nearly unchanged for fifteen model years while rivals kept blinking. Ninety verified questions about Toyota’s full-size gamble that paid off.'),
     'explorer':  ('Ford Explorer Trivia', 'Ford Explorer Trivia & Fun Facts', CARS_SERIES, 'B0HC3X71SD', 'B0HC3R48L9',
                   'The SUV that chauffeured Jurassic Park and half of the 1990s. Ninety verified questions about the truck that taught America to buy SUVs — school runs, silver screens and all.'),
     'grandpa':   ('Grandpa Trivia', 'Grandpa Trivia: 90 Things Your Grandpa Probably Knew', FAM_SERIES, 'B0H7N6B5KR', 'B0H6LXSJR4',
