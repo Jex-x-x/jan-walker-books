@@ -50,7 +50,7 @@ FAM_SERIES = 'Family Table Books'
 # slug -> (short, полный тайтл, серия, PB ASIN, Kindle ASIN, pitch)
 BOOKS = {
     'miata':     ('Mazda MX-5 Miata Trivia', 'Mazda MX-5 Miata Trivia & Fun Facts', CARS_SERIES, 'B0HGM6J8CF', 'B0H659WDTG',
-                  'Over a million cars and a Guinness record: the best-selling two-seat roadster ever built. Ninety verified questions across four generations of the car that saved the affordable sports car — pop-up headlights included.'),
+                  'More than 1.25 million cars and a Guinness record: the best-selling two-seat roadster ever built. Ninety questions across four generations of the car that saved the affordable sports car — pop-up headlights included.'),
     'supra':     ('Toyota Supra Trivia', 'Toyota Supra Trivia & Fun Facts', CARS_SERIES, 'B0H3T3LZYD', 'B0H6BRCWB3',
                   'The 2JZ legend told properly — from its quiet debut in a luxury sedan to 1,000-horsepower street builds on stock internals. Ninety verified questions across five generations of Toyota’s icon.'),
     'skyline':   ('Skyline GT-R Trivia', 'Skyline GT-R Trivia & Fun Facts', CARS_SERIES, 'B0HCZWQSG9', 'B0HD143CD4',
@@ -364,7 +364,7 @@ TRANSLATIONS = {
         title='Mazda MX-5 Trivia & Fakten',
         series='Trivia & Fakten · Autos & Trucks',
         pb='B0HG58PZ13', kindle='B0HG569TYG',
-        pitch='Über eine Million Autos und ein Guinness-Rekord: der meistverkaufte zweisitzige Roadster aller Zeiten. Neunzig geprüfte Fragen durch vier Generationen des Wagens, der den bezahlbaren Sportwagen gerettet hat — Klappscheinwerfer inklusive.'),
+        pitch='Mehr als 1,25 Millionen Autos und ein Guinness-Rekord: der meistverkaufte zweisitzige Roadster aller Zeiten. Neunzig Fragen durch vier Generationen des Wagens, der den bezahlbaren Sportwagen gerettet hat — Klappscheinwerfer inklusive.'),
     'supra_de': dict(
         lang='de', base='supra',
         short='Toyota Supra Trivia',
@@ -378,7 +378,7 @@ TRANSLATIONS = {
         title='Mazda MX-5 Trivia y Curiosidades',
         series='Trivia y Curiosidades · Coches y Pickups',
         pb='B0HG6517XP', kindle='B0HC4TZLT5',
-        pitch='Más de un millón de coches y un récord Guinness: el descapotable biplaza más vendido de la historia. Noventa preguntas verificadas que recorren cuatro generaciones del coche que resucitó al deportivo asequible, faros escamoteables incluidos.'),
+        pitch='Más de 1,25 millones de coches y un récord Guinness: el descapotable biplaza más vendido de la historia. Noventa preguntas que recorren cuatro generaciones del coche que resucitó al deportivo asequible, faros escamoteables incluidos.'),
     'supra_es': dict(
         lang='es', base='supra',
         short='Toyota Supra Trivia',
