@@ -13,13 +13,19 @@ from fontTools.ttLib import TTFont
 
 K = Path('/Users/jexxx/autopapyrus-kdp')
 KB = Path('/Users/jexxx/kdp/books')
-KC = Path('/Users/jexxx/kdp/books/corvette/premium')
-DEPLOY = K / 'site' / '_deploy'
+KC = Path('/Users/jexxx/kdp/hardcover/corvette/premium')
+DEPLOY = Path(__file__).resolve().parent
 OUT = DEPLOY / 'premium'
-FONTS = K / 'covers' / 'fonts' / 'ofl' / 'static'
+FONTS = Path('/Users/jexxx/kdp/tools/covers/fonts/ofl/static')
 
 # slug (адрес /premium/<slug>/), папка издания, название, подзаголовок, ASIN твёрдой, страница стандартной книги, крючок
 BOOKS = [
+ dict(slug='356', d=KB/'356/premium', pre='356', title='Porsche 356', asin='B0HWFHNC86', std=None, q=120, new=True,
+      sub="What You Probably Didn't Know About the Sawmill Car That Became a Speedster, a Spyder Racer and the Reason for the 911",
+      hook='It was first built by hand in a sawmill, and it paid for everything that followed.'),
+ dict(slug='thunderbird', d=KB/'thunderbird/premium', pre='thunderbird', title='Ford Thunderbird', asin='B0HWFMKB3W', std=None, q=120, new=True,
+      sub="What You Probably Didn't Know About the Two-Seater That Became a Four-Seater, a Big Coupe, a Turbo and a Retro Convertible",
+      hook='Two seats, then four, then a car built around the rear seat.'),
  dict(slug='charger', d=KB/'charger/premium', pre='charger', title='Charger', asin='B0HV2YN3LV', std=None, q=120, new=True,
       sub="What You Probably Didn't Know About the Muscle Car That Flopped, Grew Wings and Became a TV Star",
       hook='The muscle car that flopped, grew wings and became a TV star.'),
@@ -64,6 +70,9 @@ BOOKS = [
       sub="What You Probably Didn't Know About the SUV Whose Name Changed at the Border", hook='Its family name was rude in Spanish, so the badge changed at the border.'),
 ]
 import json
+# с 14.12 твёрдые лежат в ~/kdp/hardcover/<папка>; старые пути выше держатся ярлыками не все
+for _b in BOOKS:
+    _h = Path('/Users/jexxx/kdp/hardcover') / _b['pre']; _b['d'] = _h / 'premium' if (_h / 'premium').is_dir() else _h / 'hardcover/premium'; assert _b['d'].is_dir(), _b['d']
 
 
 def esc(s): return html.escape(s, quote=True)
