@@ -20,6 +20,12 @@ FONTS = Path('/Users/jexxx/kdp/tools/covers/fonts/ofl/static')
 
 # slug (адрес /premium/<slug>/), папка издания, название, подзаголовок, ASIN твёрдой, страница стандартной книги, крючок
 BOOKS = [
+ dict(slug='niva', d=KB/'niva/premium', pre='niva', title='Lada Niva', asin='B0HX14B4QK', std='niva', q=120, new=True,
+      sub="What You Probably Didn't Know About the Village 4x4 That Went to Dakar and the North Pole",
+      hook='Built for village mud, it went to Dakar.'),
+ dict(slug='landcruiser', d=KB/'landcruiser/premium', pre='landcruiser', title='Land Cruiser', asin='B0HX19Q4MN', std='landcruiser', q=120, new=True,
+      sub="What You Probably Didn't Know About the Off-Roader That Climbed a Mountain and Never Came Back Down",
+      hook='It climbed Mount Fuji in 1951.'),
  dict(slug='356', d=KB/'356/premium', pre='356', title='Porsche 356', asin='B0HWFHNC86', std=None, q=120, new=True,
       sub="What You Probably Didn't Know About the Sawmill Car That Became a Speedster, a Spyder Racer and the Reason for the 911",
       hook='It was first built by hand in a sawmill, and it paid for everything that followed.'),
@@ -83,7 +89,7 @@ def read_pdf(b):
     b['pages'] = len(pdf)
     # «About this book»: первые абзацы страницы 2
     tx = ' '.join(l.strip() for l in pdf[1].get_text().split('\n')[1:])      # без заголовка «About this book»
-    tx = re.sub(r'(?<=[a-z])- (?=[a-z])', '', tx)      # перенос слова из PDF: «be- hind»
+    tx = re.sub(r'(?<=[a-z])[-‐­] +(?=[a-z])', '', tx)      # перенос слова из PDF: «be- hind»
     sents = re.split(r'(?<=[.!?])\s+', tx)
     out = ''
     for sn in sents:

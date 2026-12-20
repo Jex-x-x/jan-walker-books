@@ -22,7 +22,7 @@ section = f'''<section id="premium">
       <div class="kicker">Trivia &amp; Fun Facts · Premium Editions</div>
       <h2>Premium Editions, a series of its own</h2>
       <div class="rule"></div>
-      <p class="sub">Full-colour matte hardcovers with a full-page image opening every part. Fourteen editions, each with its own page.</p>
+      <p class="sub">Full-colour matte hardcovers with a full-page image opening every part. Twenty-four editions, each with its own page.</p>
     </div>
     <div class="pt">{imgs}</div>
     <a class="go" href="/premium/">See all Premium Editions &rarr;</a>
