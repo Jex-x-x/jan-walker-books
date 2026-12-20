@@ -18,6 +18,7 @@ import re
 from pathlib import Path
 
 DEPLOY = Path(__file__).parent
+ALIAS = {'p911': '911', 'z32': '300zx'}   # слаг книги -> слаг страницы /premium/
 
 # Витрины Amazon. Порядок = порядок в списке «покупали в другом месте».
 STORES = [('com', 'United States'), ('co.uk', 'United Kingdom'), ('de', 'Deutschland'),
@@ -30,7 +31,8 @@ T = {
                body="One honest sentence about the part you enjoyed helps this book more than any "
                     "amount of advertising. Found an error? That matters even more — write to "
                     '<a href="mailto:hello@janwalkerbooks.com">hello@janwalkerbooks.com</a> and it reaches the next edition.',
-               btn='Leave a review on', more='Bought it in another store?'),
+               btn='Leave a review on', more='Bought it in another store?',
+               which='Which edition did you read?', pb='Paperback', hc='Premium hardcover'),
     'de': dict(kicker='Schon gelesen?', h2='Sagen Sie es dem nächsten Leser',
                body="Ein ehrlicher Satz darüber, was Ihnen gefallen hat, hilft diesem Buch mehr als "
                     "jede Werbung. Einen Fehler gefunden? Das zählt noch mehr — Korrekturen kommen "
@@ -46,6 +48,7 @@ T = {
 CSS = """<style>
   #review .rv-lead { max-width: 52ch; margin: 0 auto 26px; text-align: center; }
   #review .rv-btns { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  #review .rv-which { margin: 0 0 4px; text-align: center; font-size: 15px; opacity: .75; }
   #review .rv-more { background: none; border: 0; padding: 6px 2px; cursor: pointer;
                      font: inherit; font-size: 14px; text-decoration: underline;
                      text-underline-offset: 3px; opacity: .7; }
@@ -59,7 +62,7 @@ CSS = """<style>
 
 JS = """<script>
 (function () {
-  var ASIN = %(asin)s, HOME = %(home)s, LBL = %(lbl)s;
+  var ASIN = %(asin)s, HC = %(hc)s, HOME = %(home)s, LBL = %(lbl)s, FMT = %(fmt)s;
   var STORES = %(stores)s;
   // Витрину определяем по языку браузера: 'de-AT' -> AT -> amazon.de. Если региона
   // нет ('de') — берём язык. Не угадали — читатель раскроет полный список.
@@ -83,13 +86,20 @@ JS = """<script>
   // постороннюю книгу — то есть тупик зависит от читателя, а не от адреса.
   // На карточке Amazon сам решает, что показать, и кнопка «Write a customer
   // review» там своя. Тупика не бывает никогда.
-  function url(d) { return 'https://www.amazon.' + d + '/dp/' + ASIN + '#customerReviews'; }
+  function url(d, a) { return 'https://www.amazon.' + d + '/dp/' + (a || ASIN) + '#customerReviews'; }
   var mine = pick();
   var name = (STORES.filter(function (s) { return s[0] === mine; })[0] || ['com','United States'])[1];
-  document.getElementById('rv-main').innerHTML =
-    '<a class="btn primary" href="' + url(mine) + '" rel="noopener">' + LBL + ' amazon.' + mine + '</a>';
+  // Твёрдая Premium — отдельная книга со своим номером: у книги с твёрдой две кнопки,
+  // порядок по метке QR (?r=hc — QR из твёрдой, твёрдая первой).
+  var HCMODE = location.search.indexOf('r=hc') !== -1;
+  var main = HC ? (HCMODE ? [[HC, FMT[1]], [ASIN, FMT[0]]] : [[ASIN, FMT[0]], [HC, FMT[1]]]) : [[ASIN, '']];
+  document.getElementById('rv-main').innerHTML = (HC ? '<p class="rv-which">' + FMT[2] + '</p>' : '') +
+    main.map(function (m, i) {
+      return '<a class="btn' + (i === 0 ? ' primary' : '') + '" href="' + url(mine, m[0]) + '" rel="noopener">' +
+        (m[1] ? m[1] + ' &middot; amazon.' + mine : LBL + ' amazon.' + mine) + '</a>';
+    }).join('');
   document.getElementById('rv-all').innerHTML = STORES.filter(function (s) { return s[0] !== mine; })
-    .map(function (s) { return '<a href="' + url(s[0]) + '" rel="noopener">amazon.' + s[0] + ' &middot; ' + s[1] + '</a>'; })
+    .map(function (s) { return '<a href="' + url(s[0], main[0][0]) + '" rel="noopener">amazon.' + s[0] + ' &middot; ' + s[1] + '</a>'; })
     .join('');
   var b = document.getElementById('rv-more'), box = document.getElementById('rv-all');
   b.addEventListener('click', function () { box.hidden = !box.hidden; });
@@ -97,10 +107,10 @@ JS = """<script>
   // пишет путь без якоря, поэтому без метки скан кода не отличить от обычного
   // захода, и мерить эффект приёма было бы нечем.
   try {
-    if (location.search.indexOf('r=1') !== -1) {
+    if (location.search.indexOf('r=1') !== -1 || HCMODE) {
       var send = function () {
         if (window.goatcounter && window.goatcounter.count)
-          window.goatcounter.count({ path: 'qr' + location.pathname.replace(/\/$/, ''), title: 'QR из книги', event: true });
+          window.goatcounter.count({ path: (HCMODE ? 'qrhc' : 'qr') + location.pathname.replace(/\/$/, ''), title: 'QR из книги', event: true });
         else setTimeout(send, 1200);
       };
       send();
@@ -110,9 +120,10 @@ JS = """<script>
 </script>"""
 
 
-def block(lang, asin, home):
+def block(lang, asin, home, hc=''):
     t = T[lang]
-    js = JS % dict(asin=repr(asin).replace("'", '"'), home=repr(home).replace("'", '"'),
+    js = JS % dict(asin=repr(asin).replace("'", '"'), hc=repr(hc).replace("'", '"'),
+                   fmt='[' + ','.join('"%s"' % t.get(k, '') for k in ('pb', 'hc', 'which')) + ']', home=repr(home).replace("'", '"'),
                    lbl=repr(t['btn']).replace("'", '"'),
                    stores='[' + ','.join('["%s","%s"]' % s for s in STORES) + ']')
     return f'''<section id="review">
@@ -150,12 +161,15 @@ def main():
             if not m:
                 skipped.append(d.name); continue
             home, asin = m.group(1), m.group(2)
+            pf = DEPLOY / 'premium' / ALIAS.get(d.name, d.name) / 'index.html'   # твёрдая Premium этой книги (только EN)
+            pm = re.search(r'href="https://www\.amazon\.com/dp/(B0\w{8})"', pf.read_text()) if lang == 'en' and pf.exists() else None
+            hc = pm.group(1) if pm else ''
             # идемпотентность: срезаем ранее вставленный блок целиком
             s = re.sub(r'<section id="review">.*?</script>\n\n', '', s, flags=re.S)
             anchor = '<section id="reader">'
             if anchor not in s:
                 skipped.append(d.name + ' (нет якоря)'); continue
-            s = s.replace(anchor, block(lang, asin, home) + anchor, 1)
+            s = s.replace(anchor, block(lang, asin, home, hc) + anchor, 1)
             f.write_text(s)
             done.append(f'{lang}/{d.name} → amazon.{home} {asin}')
     print(f'блок вставлен на {len(done)} страниц')

@@ -412,6 +412,7 @@ footer .reader a.tk:hover { color: #ff7a33; border-bottom-color: #ff7a33; }
 <style>
   #review .rv-lead { max-width: 52ch; margin: 0 auto 26px; text-align: center; }
   #review .rv-btns { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  #review .rv-which { margin: 0 0 4px; text-align: center; font-size: 15px; opacity: .75; }
   #review .rv-more { background: none; border: 0; padding: 6px 2px; cursor: pointer;
                      font: inherit; font-size: 14px; text-decoration: underline;
                      text-underline-offset: 3px; opacity: .7; }
@@ -424,7 +425,7 @@ footer .reader a.tk:hover { color: #ff7a33; border-bottom-color: #ff7a33; }
 </style>
 <script>
 (function () {
-  var ASIN = "B0HBT4F5H3", HOME = "com", LBL = "Leave a review on";
+  var ASIN = "B0HBT4F5H3", HC = "B0HK4G1F5Z", HOME = "com", LBL = "Leave a review on", FMT = ["Paperback","Premium hardcover","Which edition did you read?"];
   var STORES = [["com","United States"],["co.uk","United Kingdom"],["de","Deutschland"],["fr","France"],["es","España"],["it","Italia"],["nl","Nederland"],["pl","Polska"],["se","Sverige"],["com.au","Australia"],["ca","Canada"],["co.jp","日本"],["com.br","Brasil"],["com.mx","México"],["in","India"]];
   // Витрину определяем по языку браузера: 'de-AT' -> AT -> amazon.de. Если региона
   // нет ('de') — берём язык. Не угадали — читатель раскроет полный список.
@@ -448,13 +449,20 @@ footer .reader a.tk:hover { color: #ff7a33; border-bottom-color: #ff7a33; }
   // постороннюю книгу — то есть тупик зависит от читателя, а не от адреса.
   // На карточке Amazon сам решает, что показать, и кнопка «Write a customer
   // review» там своя. Тупика не бывает никогда.
-  function url(d) { return 'https://www.amazon.' + d + '/dp/' + ASIN + '#customerReviews'; }
+  function url(d, a) { return 'https://www.amazon.' + d + '/dp/' + (a || ASIN) + '#customerReviews'; }
   var mine = pick();
   var name = (STORES.filter(function (s) { return s[0] === mine; })[0] || ['com','United States'])[1];
-  document.getElementById('rv-main').innerHTML =
-    '<a class="btn primary" href="' + url(mine) + '" rel="noopener">' + LBL + ' amazon.' + mine + '</a>';
+  // Твёрдая Premium — отдельная книга со своим номером: у книги с твёрдой две кнопки,
+  // порядок по метке QR (?r=hc — QR из твёрдой, твёрдая первой).
+  var HCMODE = location.search.indexOf('r=hc') !== -1;
+  var main = HC ? (HCMODE ? [[HC, FMT[1]], [ASIN, FMT[0]]] : [[ASIN, FMT[0]], [HC, FMT[1]]]) : [[ASIN, '']];
+  document.getElementById('rv-main').innerHTML = (HC ? '<p class="rv-which">' + FMT[2] + '</p>' : '') +
+    main.map(function (m, i) {
+      return '<a class="btn' + (i === 0 ? ' primary' : '') + '" href="' + url(mine, m[0]) + '" rel="noopener">' +
+        (m[1] ? m[1] + ' &middot; amazon.' + mine : LBL + ' amazon.' + mine) + '</a>';
+    }).join('');
   document.getElementById('rv-all').innerHTML = STORES.filter(function (s) { return s[0] !== mine; })
-    .map(function (s) { return '<a href="' + url(s[0]) + '" rel="noopener">amazon.' + s[0] + ' &middot; ' + s[1] + '</a>'; })
+    .map(function (s) { return '<a href="' + url(s[0], main[0][0]) + '" rel="noopener">amazon.' + s[0] + ' &middot; ' + s[1] + '</a>'; })
     .join('');
   var b = document.getElementById('rv-more'), box = document.getElementById('rv-all');
   b.addEventListener('click', function () { box.hidden = !box.hidden; });
@@ -462,10 +470,10 @@ footer .reader a.tk:hover { color: #ff7a33; border-bottom-color: #ff7a33; }
   // пишет путь без якоря, поэтому без метки скан кода не отличить от обычного
   // захода, и мерить эффект приёма было бы нечем.
   try {
-    if (location.search.indexOf('r=1') !== -1) {
+    if (location.search.indexOf('r=1') !== -1 || HCMODE) {
       var send = function () {
         if (window.goatcounter && window.goatcounter.count)
-          window.goatcounter.count({ path: 'qr' + location.pathname.replace(/\/$/, ''), title: 'QR из книги', event: true });
+          window.goatcounter.count({ path: (HCMODE ? 'qrhc' : 'qr') + location.pathname.replace(/\/$/, ''), title: 'QR из книги', event: true });
         else setTimeout(send, 1200);
       };
       send();

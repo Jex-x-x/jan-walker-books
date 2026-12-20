@@ -11,7 +11,7 @@ for f in [*root.glob('books/*/index.html'), *root.glob('de/books/*/index.html'),
     if 'http-equiv="refresh"' in s[:600]:
         continue
     on_sale = re.search(r'href="https://www\.amazon\.[a-z.]+/dp/\w+', s)   # «Coming soon» без ASIN не проверяем
-    if on_sale and ('#customerReviews' not in s or "path:'qr'" not in s.replace(' ', '')):
+    if on_sale and ('#customerReviews' not in s or not any(k in s.replace(' ', '') for k in ("path:'qr'", "'qrhc':'qr'")) ):   # метка ?r=hc (твёрдая) и ?r=1 считаются отдельными путями
         bad.append(str(f.relative_to(root).parent))
 if bad:
     print('НЕТ кнопки отзыва или подсчёта QR:', ' '.join(sorted(bad)))
