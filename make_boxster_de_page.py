@@ -10,8 +10,9 @@ from boxster_de import BOOK
 KDP = Path('/Users/jexxx/kdp')
 PB, KIN = 'B0HX12N5Z7', 'B0HX11XJ9W'
 NAME = 'Porsche Boxster Trivia &amp; Fakten'
-PITCH = ('Der Roadster, der half, ein berühmtes Werk aus der Krise zu ziehen: gezeichnet 1992, gebaut in Stuttgart und in Finnland, '
-         'mit Motorproblem, einem Coupé namens Cayman und vier Kaimanen im Zoo. Neunzig geprüfte Fragen über vier Generationen, vom 986 bis zum 718.')
+PITCH = ('Anfang der 1990er-Jahre gingen Porsche Geld und Zeit aus, und ein kleines offenes Auto half dem Unternehmen heraus. Neunzig Fragen in zehn Runden: '
+         'woran man erkennt, wo ein Boxster gebaut wurde, welches unwahrscheinliche Auto im selben Werk entstand, was an den frühen Motoren kaputtgeht und was nicht. '
+         'Die Antworten stehen auf der nächsten Seite, jede mit ihrer Geschichte.')
 
 def uri(p, w, q):
     im = Image.open(p).convert('RGB'); im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
@@ -50,6 +51,13 @@ for a, b in (('B0HJWYHBSY', PB), ('B0HJWQWQF4', KIN), ('/books/gwagon/', '/books
     s = s.replace(a, b)
 left = re.findall(r'G-Klasse|Schah|G-Wagen|Graz|gwagon(?!_es)|W46\d|Papamobil', re.sub(r'data:image[^"\')]*', '', s))
 assert not left, f'следы донора: {left}'
+# новое издание 22.12.2026: формат и источники как в книге
+for a, c in (('>2</div>', '>92</div>'), ('Quellen pro Fakt', 'Seiten'), ('Thementeile</div>', 'Runden</div>'),
+             ('90 Fragen. 10 Thementeile. Kein Füllmaterial.', '90 Fragen. 10 Runden zu neun Fragen. Kein Füllmaterial.'),
+             ('Jeder Fakt gegen zwei unabhängige Quellen geprüft.', 'Jede Antwort an einer genannten Quelle geprüft.'),
+             ('Antworten erklärt — die Geschichte hinter der Zahl.', 'Drei Fragen, umblättern, drei Antworten mit ihrer Geschichte.'),
+             ('Umstrittene Angaben sind als umstritten gekennzeichnet. Ehrlich.', 'Ein Mythos pro Runde, für die nächste Diskussion.')):
+    assert s.count(a) == 1, (a, s.count(a)); s = s.replace(a, c)
 (D / 'de/books/boxster_de/index.html').write_text(s)
 apd = D / 'aplus/boxster_de'; apd.mkdir(exist_ok=True)
 for n, key, w in ((1, 'hero', 970), (5, 'gift', 700), (6, 'author', 700)):
