@@ -52,7 +52,7 @@ for a, b in (('B0HJWYHBSY', PB), ('B0HJWQWQF4', KIN), ('/books/gwagon/', '/books
 left = re.findall(r'G-Klasse|Schah|G-Wagen|Graz|gwagon(?!_es)|W46\d|Papamobil', re.sub(r'data:image[^"\')]*', '', s))
 assert not left, f'следы донора: {left}'
 # новое издание 22.12.2026: формат и источники как в книге
-for a, c in (('>2</div>', '>92</div>'), ('Quellen pro Fakt', 'Seiten'), ('Thementeile</div>', 'Runden</div>'),
+for a, c in (('>2</div>', '>112</div>'), ('Quellen pro Fakt', 'Seiten'), ('Thementeile</div>', 'Runden</div>'),
              ('90 Fragen. 10 Thementeile. Kein Füllmaterial.', '90 Fragen. 10 Runden zu neun Fragen. Kein Füllmaterial.'),
              ('Jeder Fakt gegen zwei unabhängige Quellen geprüft.', 'Jede Antwort an einer genannten Quelle geprüft.'),
              ('Antworten erklärt — die Geschichte hinter der Zahl.', 'Drei Fragen, umblättern, drei Antworten mit ihrer Geschichte.'),
