@@ -398,7 +398,7 @@ TRANSLATIONS = {
         short='Subaru WRX Trivia',
         title='Subaru WRX Trivia & Fakten',
         series='Trivia & Fakten · Autos & Trucks',
-        pb='B0HGB7R8PR', kindle='B0HG9HC55T',
+        pb='B0HGB7R8PR', kindle='B0HHYY22TZ',
         pitch='Subaru baute ein Rallyeauto und verkaufte dem Publikum genau das, was das Reglement zur Homologation verlangte. McRae, die 555-Jahre, alle 424 Exemplare des 22B — neunzig geprüfte Fragen durch drei Jahrzehnte Boxer-Legende.'),
     # 15.09.2026: G-Wagon DE/ES. ASIN ещё нет (DE в Publishing, ES не залит), а QR в
     # книге ведёт сюда — KDP требует рабочую ссылку до публикации (приёмка GES-004).
