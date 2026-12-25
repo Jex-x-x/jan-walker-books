@@ -5,7 +5,7 @@
 
   python3 make_premium_pages.py
 """
-import html, re, shutil, subprocess
+import html, re, shutil, subprocess, sys
 from pathlib import Path
 import fitz
 from PIL import Image
@@ -61,11 +61,11 @@ BOOKS = [
  dict(slug='s2000', d=K/'s2000/hardcover/premium', pre='s2000', title='Honda S2000', asin='B0HPL31ZQ3', std='s2000',
       sub="What You Probably Didn't Know About the 9,000 RPM Roadster Honda Built for Its 50th Birthday", hook='A fiftieth-birthday present that revved to 9,000. No turbo, no successor.'),
  dict(slug='4runner', d=K/'4runner/hardcover/premium', pre='4runner', title='Toyota 4Runner', asin='B0HPKVS16Q', std='4runner',
-      sub="What You Probably Didn't Know About the Body-on-Frame SUV That Refused to Die", hook='Fifteen years on one chassis. A cult formed around the receipt.'),
+      sub="What You Probably Didn't Know About the Body-on-Frame SUV That Refused to Die", hook='It started as half a pickup with a plastic roof.'),
  dict(slug='skyline', d=K/'skyline/hardcover/premium', pre='skyline', title='Skyline GT-R', asin='B0HNNTLVWQ', std='skyline',
       sub="What You Probably Didn't Know About the JDM Legend They Called Godzilla", hook='They called it Godzilla. It earned it. Five generations deep.'),
  dict(slug='supra', d=K/'supra/hardcover/premium', pre='supra', title='Toyota Supra', asin='B0HN5DKVJP', std='supra',
-      sub="What You Probably Didn't Know About the JDM Icon That Made the 2JZ a Legend", hook='The 2JZ legend, told properly, from Aristo sedan to 1,000 hp.'),
+      sub="What You Probably Didn't Know About the JDM Icon That Made the 2JZ a Legend", hook='It began as a Celica with a longer nose.'),
  dict(slug='miata', d=K/'miata/hardcover/premium', pre='miata', title='Mazda MX-5 Miata', asin='B0HN5TTNRS', std='miata',
       sub="What You Probably Didn't Know About the Best-Selling Roadster Ever Built", hook='The best-selling two-seat roadster ever built. Guinness says so.'),
  dict(slug='wrx', d=K/'wrx/hardcover/premium', pre='wrx', title='Subaru WRX', asin='B0HNN72HXM', std='wrx',
@@ -84,7 +84,15 @@ for _b in BOOKS:
 def esc(s): return html.escape(s, quote=True)
 
 
+sys.path.insert(0, '/Users/jexxx/kdp/tools/hardcover'); from round_info import info
+for _b in BOOKS: _b['round'] = info(_b['pre'])          # новый вид твёрдой (25.12): части, фото и разворот из round/
+
+
 def read_pdf(b):
+    if b['round']:
+        R = b['round']; pdf = fitz.open(R['pdf']); b['pages'] = len(pdf); b['parts'] = R['parts']
+        b['about'] = [R['pack']['story'], R['pack']['ask']]
+        return pdf
     pdf = fitz.open(str(b['d'] / f"{b['pre']}-hc-interior-KDP.pdf"))
     b['pages'] = len(pdf)
     # «About this book»: первые абзацы страницы 2
@@ -117,7 +125,8 @@ def read_pdf(b):
 
 
 def assets(b, pdf):
-    side = json.load(open(b['d'] / 'openers_side.json'))
+    R = b['round']
+    side = {str(i): 'L' for i in range(1, 11)} if R else json.load(open(b['d'] / 'openers_side.json'))
     n = len(side)
     if len(b['parts']) != n:
         b['parts'] = [(f'{i:02d}', f'Part {i}', '') for i in range(1, n + 1)]
@@ -127,11 +136,13 @@ def assets(b, pdf):
     fr.resize((760, round(fr.height * 760 / fr.width)), Image.LANCZOS).save(img / 'front.jpg', quality=84, optimize=True, progressive=True)
     fr.resize((420, round(fr.height * 420 / fr.width)), Image.LANCZOS).save(img / 'front-s.jpg', quality=82, optimize=True, progressive=True)
     for i in range(1, n + 1):
-        op = Image.open(b['d'] / 'openers' / f"opener_part{i}_{side[str(i)]}.jpg").convert('RGB')
+        op = Image.open(R['opener'](i) if R else b['d'] / 'openers' / f"opener_part{i}_{side[str(i)]}.jpg").convert('RGB')
         op.resize((300, round(op.height * 300 / op.width)), Image.LANCZOS).save(img / f'op{i}.jpg', quality=80, optimize=True, progressive=True)
     # разворот: открывающая страница части 2 рядом со страницей текста
-    toc = json.load(open(b['d'] / 'toc_pages_hc.json'))
-    p2 = int(toc['2']); pages = (p2, p2 + 1) if side['2'] == 'L' else (p2 - 1, p2)
+    if R: pages = R['spread']
+    else:
+        toc = json.load(open(b['d'] / 'toc_pages_hc.json'))
+        p2 = int(toc['2']); pages = (p2, p2 + 1) if side['2'] == 'L' else (p2 - 1, p2)
     ims = []
     for pn in pages:
         pg = pdf[pn - 1]; z = 900 / pg.rect.height
@@ -309,7 +320,7 @@ def detail(b, i):
 <section class="s spread">
   <div class="kick">A page from the book</div>
   <h2>Every part opens like this</h2>
-  <p class="lede">The full-page image, then the introduction and the questions. Each answer begins directly beneath its question.</p>
+  <p class="lede">{"A full-page image, then the questions, three at a time. The answers wait on the back of the page." if b["round"] else "The full-page image, then the introduction and the questions. Each answer begins directly beneath its question."}</p>
   <img src="/premium/img/{b["slug"]}/spread.jpg" alt="Hardcover spread of {esc(b["title"])} Trivia: a full-page image opening Part Two beside a page of questions" loading="lazy">
 </section>
 <section class="s">
