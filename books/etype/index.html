@@ -382,6 +382,7 @@ footer .reader a.tk:hover { color: #ff7a33; border-bottom-color: #ff7a33; }
   </div>
 </section>
 <style>
+  #review { scroll-margin-top: 70px; }
   #review .rv-lead { max-width: 52ch; margin: 0 auto 26px; text-align: center; }
   #review .rv-btns { display: flex; flex-direction: column; align-items: center; gap: 10px; }
   #review .rv-which { margin: 0 0 4px; text-align: center; font-size: 15px; opacity: .75; }
@@ -451,6 +452,15 @@ footer .reader a.tk:hover { color: #ff7a33; border-bottom-color: #ff7a33; }
       send();
     }
   } catch (e) {}
+  // Картинки выше догружаются и сдвигают экран мимо блока: держим его на месте 6 секунд, пока человек сам не тронул экран (27.12.2026)
+  if (location.hash === '#review') {
+    var on = true, stop = function () { on = false; };
+    ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function (e) { addEventListener(e, stop, { passive: true, once: true }); });
+    var t0 = Date.now(), el = document.getElementById('review');
+    (function keep() { if (!on || Date.now() - t0 > 6000) return;
+      if (Math.abs(el.getBoundingClientRect().top - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0)) > 40) el.scrollIntoView({ behavior: 'instant' });
+      setTimeout(keep, 300); })();
+  }
 })();
 </script>
 
