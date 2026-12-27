@@ -14,7 +14,7 @@ import base64, io, re, sys
 from pathlib import Path
 from PIL import Image
 
-DEPLOY = Path('/Users/jexxx/autopapyrus-kdp/site/_deploy')
+DEPLOY = Path('/Users/jexxx/kdp/marketing/site/_deploy')
 KDP = Path('/Users/jexxx/autopapyrus-kdp')
 slug, title, asin, hook = sys.argv[1:5]
 cover = Path(sys.argv[5]) if len(sys.argv) > 5 else KDP / slug / f'{slug}-ebook-cover.jpg'

@@ -88,4 +88,6 @@
   <url><loc>https://janwalkerbooks.com/premium/wrx/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://janwalkerbooks.com/premium/gwagon/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://janwalkerbooks.com/premium/pajerosport/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://janwalkerbooks.com/books/911/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://janwalkerbooks.com/es/books/s2000_es/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

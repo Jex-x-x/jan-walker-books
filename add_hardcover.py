@@ -19,6 +19,7 @@ BOOKS = {   # slug на сайте: ASIN hardcover, папка премиаль�
     'niva': dict(asin='B0HX14B4QK', aplus='niva-hc', title='Lada Niva Trivia &amp; Fun Facts', q=120),
     'tacoma': dict(asin='B0HQ4XMNY1', aplus='tacoma-hc', title='Toyota Tacoma Trivia &amp; Fun Facts'),
     '300zx': dict(asin='B0HQ5DSC9X', aplus='z32-hc', title='300ZX Trivia &amp; Fun Facts'),
+    '911': dict(asin='B0HSVN115H', aplus='p911-hc', title='Porsche 911 Trivia &amp; Fun Facts', q=120),
     'boxster': dict(asin='B0HXY1C5RL', aplus='boxster-hc', title='Porsche Boxster Trivia &amp; Fun Facts', q=120),
     'supra': dict(asin='B0HN5DKVJP', aplus='supra-hc', title='Toyota Supra Trivia &amp; Fun Facts'),
     'miata': dict(asin='B0HN5TTNRS', aplus='miata-hc', title='Mazda MX-5 Miata Trivia &amp; Fun Facts'),
