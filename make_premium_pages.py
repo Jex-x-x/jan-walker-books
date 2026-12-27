@@ -50,7 +50,7 @@ BOOKS = [
  dict(slug='viper', d=KB/'viper/premium', pre='viper', title='Viper', asin='B0HTCDZ6LL', std=None, q=120, new=True,
       sub="What You Probably Didn't Know About the American V10 Sports Car",
       hook='The first car had no door handles, and Britain sold it under another name.'),
- dict(slug='911', d=K/'p911/premium', pre='p911', title='Porsche 911', asin='B0HSVN115H', std=None, q=120, new=True,
+ dict(slug='911', d=K/'p911/premium', pre='p911', title='Porsche 911', asin='B0HSVN115H', std='911', q=120, new=True,
       sub="What You Probably Didn't Know About the Rear-Engined Sports Car",
       hook='It was meant to be the 901, until a French carmaker objected.'),
  dict(slug='corvette', d=KC, pre='corvette', title='Corvette', asin='B0HSSSMJ4F', std=None, q=120, new=True,
