@@ -20,6 +20,12 @@ FONTS = Path('/Users/jexxx/kdp/tools/covers/fonts/ofl/static')
 
 # slug (адрес /premium/<slug>/), папка издания, название, подзаголовок, ASIN твёрдой, страница стандартной книги, крючок
 BOOKS = [
+ dict(slug='f150', d=KB/'f150/premium', pre='f150', title='Ford F-150', asin='B0HXXWKJ8S', std='f150', q=120, new=True,
+      sub="What You Probably Didn't Know About America's Best-Selling Truck",
+      hook='It was made fifty pounds too heavy on purpose.'),
+ dict(slug='boxster', d=KB/'boxster/premium', pre='boxster', title='Porsche Boxster', asin='B0HXY1C5RL', std='boxster', q=120, new=True,
+      sub="What You Probably Didn't Know About the Mid-Engined Roadster That Helped Save Porsche",
+      hook='A small open car, and the company bet on it.'),
  dict(slug='niva', d=KB/'niva/premium', pre='niva', title='Lada Niva', asin='B0HX14B4QK', std='niva', q=120, new=True,
       sub="What You Probably Didn't Know About the 4x4 That Outlived the Soviet Union",
       hook='Built for village mud, it went to Dakar.'),
@@ -91,6 +97,9 @@ for _b in BOOKS: _b['round'] = info(_b['pre'])          # новый вид тв
 def read_pdf(b):
     if b['round']:
         R = b['round']; pdf = fitz.open(R['pdf']); b['pages'] = len(pdf); b['parts'] = R['parts']
+        if 'story' not in R['pack']:      # f150, boxster: рассказ из карточки KDP твёрдой, абзацы 2 и 3 (27.12.2026)
+            import json; D = json.loads((b['d'] / f"kdp_{b['pre']}_hc.json").read_text())['description']
+            b['about'] = [html.unescape(re.sub('<[^>]+>', '', x)) for x in re.findall(r'<p>(.*?)</p>', D)[1:3]]; return pdf
         b['about'] = [R['pack']['story'].replace('Ninety questions', 'One hundred and twenty questions') if R['n'] == 120 else R['pack']['story'], R['pack']['ask']]   # тексты из мягкой, там 90
         return pdf
     pdf = fitz.open(str(b['d'] / f"{b['pre']}-hc-interior-KDP.pdf"))
