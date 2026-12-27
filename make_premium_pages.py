@@ -55,7 +55,7 @@ BOOKS = [
       hook='It was meant to be the 901, until a French carmaker objected.'),
  dict(slug='corvette', d=KC, pre='corvette', title='Corvette', asin='B0HSSSMJ4F', std=None, q=120, new=True,
       sub="What You Probably Didn't Know About America's Sports Car",
-      hook='It began as a secret project in 1951, with a fibreglass body meant to be a stopgap.'),
+      hook='On a cold day in New York in 1953 people stood in line to see it. Two years later it was nearly dead.'),
  dict(slug='rx8', d=K/'rx8/hardcover/premium', pre='rx8', title='RX-8', asin='B0HR2SFK5B', std='rx8',
       sub="What You Probably Didn't Know About the Four-Door Sports Car With a Rotary Engine", hook='An engine with no pistons.'),
  dict(slug='miata2', d=K/'miata2/hardcover/premium', pre='miata2', title='MX-5 Miata, Volume 2', asin='B0HR2ZZ351', std='miata2',
@@ -98,7 +98,7 @@ def read_pdf(b):
     if b['round']:
         R = b['round']; pdf = fitz.open(R['pdf']); b['pages'] = len(pdf); b['parts'] = R['parts']
         if 'story' not in R['pack']:      # f150, boxster: рассказ из карточки KDP твёрдой, абзацы 2 и 3 (27.12.2026)
-            import json; D = json.loads((b['d'] / f"kdp_{b['pre']}_hc.json").read_text())['description']
+            import json; M_ = b['d'].parent / 'round/kdp_meta.json'; D = json.loads((M_ if M_.exists() else b['d'] / f"kdp_{b['pre']}_hc.json").read_text())['description']
             b['about'] = [html.unescape(re.sub('<[^>]+>', '', x)) for x in re.findall(r'<p>(.*?)</p>', D)[1:3]]; return pdf
         b['about'] = [R['pack']['story'].replace('Ninety questions', 'One hundred and twenty questions') if R['n'] == 120 else R['pack']['story'], R['pack']['ask']]   # тексты из мягкой, там 90
         return pdf
