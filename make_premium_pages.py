@@ -256,6 +256,29 @@ FOOT = '''<footer><div class="wrap"><a href="/">Jan Walker Books</a><a href="/pr
 '''
 
 
+# QR из твёрдых ведёт на /premium/<папка книги>/?r=1#review: кнопка на витрину страны, скан считается отдельным событием (27.12.2026: блока не было, p911 и z32 вели в 404)
+REVIEW_JS = '''<script>
+(function(){var ASIN="%s";
+var REG={US:'com',GB:'co.uk',DE:'de',AT:'de',CH:'de',FR:'fr',BE:'fr',ES:'es',IT:'it',NL:'nl',PL:'pl',SE:'se',AU:'com.au',NZ:'com.au',CA:'ca',JP:'co.jp',BR:'com.br',MX:'com.mx',IN:'in'};
+var LNG={de:'de',fr:'fr',es:'es',it:'it',nl:'nl',pl:'pl',sv:'se',ja:'co.jp',pt:'com.br'};
+var d='com';try{var l=(navigator.languages&&navigator.languages[0])||navigator.language||'',p=l.split('-');
+if(p[1]&&REG[p[1].toUpperCase()])d=REG[p[1].toUpperCase()];else if(LNG[p[0]])d=LNG[p[0]];}catch(e){}
+var a=document.getElementById('rv');a.href='https://www.amazon.'+d+'/dp/'+ASIN+'#customerReviews';a.textContent='Leave a review on amazon.'+d;
+if(location.search.indexOf('r=')!==-1){var send=function(){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'qr'+location.pathname.replace(/\\/$/,''),title:'QR из книги',event:true});else setTimeout(send,1200)};send()}})();
+</script>'''
+
+
+def alias(b):   # папка книги не совпала с адресом страницы (p911 → 911, z32 → 300zx): переадресация с сохранением ?r=1#review
+    if b['pre'] == b['slug']: return
+    d = OUT / b['pre']; d.mkdir(exist_ok=True); u = f"/premium/{b['slug']}/"
+    (d / 'index.html').write_text(f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>{b["title"]} Trivia</title><link rel="canonical" href="https://janwalkerbooks.com{u}">
+<script>location.replace("{u}"+location.search+(location.hash||"#review"))</script><noscript><meta http-equiv="refresh" content="0;url={u}#review"></noscript><a href="{u}#review">Continue</a></html>''')
+    print('переадресация', b['pre'], '→', b['slug'])
+
+
+def px(f): w, h = Image.open(f).size; return f'width="{w}" height="{h}"'   # размеры заранее: иначе переход к #review съезжает
+
+
 def card(b):
     return (f'<a class="card" href="/premium/{b["slug"]}/"><img src="/premium/img/{b["slug"]}/front-s.jpg" alt="{esc(b["title"])} Trivia &amp; Fun Facts, premium hardcover edition" loading="lazy" width="420" height="{round(420*Image.open(b["d"]/(b["pre"]+"-hc-front.jpg")).height/Image.open(b["d"]/(b["pre"]+"-hc-front.jpg")).width)}">'
             f'{"<span class=badge>New</span>" if b.get("new") else ""}'
@@ -288,7 +311,7 @@ def detail(b, i):
     url = f'https://www.amazon.com/dp/{b["asin"]}'
     q = b.get('q', 90)
     parts = ''.join(
-        f'<figure><img src="/premium/img/{b["slug"]}/op{n}.jpg" alt="Part {int(num)}: {esc(t)}, full-page image" loading="lazy">'
+        f'<figure><img src="/premium/img/{b["slug"]}/op{n}.jpg" alt="Part {int(num)}: {esc(t)}, full-page image" loading="lazy" {px(OUT / "img" / b["slug"] / f"op{n}.jpg")}>'
         f'<div class="n">{num}</div><div class="t">{esc(t)}</div>{f"<div class=d>{esc(dd)}</div>" if dd else ""}</figure>'
         for n, (num, t, dd) in enumerate(b['parts'], 1))
     about = ''.join(f'<p class="lede" style="margin-top:12px">{esc(p)}</p>' for p in b['about'])
@@ -330,7 +353,13 @@ def detail(b, i):
   <div class="kick">A page from the book</div>
   <h2>Every part opens like this</h2>
   <p class="lede">{"A full-page image, then the questions, three at a time. The answers wait on the back of the page." if b["round"] else "The full-page image, then the introduction and the questions. Each answer begins directly beneath its question."}</p>
-  <img src="/premium/img/{b["slug"]}/spread.jpg" alt="Hardcover spread of {esc(b["title"])} Trivia: a full-page image opening Part Two beside a page of questions" loading="lazy">
+  <img src="/premium/img/{b["slug"]}/spread.jpg" alt="Hardcover spread of {esc(b["title"])} Trivia: a full-page image opening Part Two beside a page of questions" loading="lazy" {px(OUT / "img" / b["slug"] / "spread.jpg")}>
+</section>
+<section class="s" id="review" style="text-align:center">
+  <div class="kick">Already read it?</div>
+  <h2>Tell the next reader</h2>
+  <p class="lede" style="max-width:52ch;margin:14px auto 26px">One honest sentence about the part you enjoyed helps this book more than any amount of advertising. Found an error? Write to <a href="mailto:hello@janwalkerbooks.com" style="color:var(--champ)">hello@janwalkerbooks.com</a> and it reaches the next edition.</p>
+  <p><a id="rv" class="btn" href="{url}#customerReviews" rel="noopener">Leave a review on amazon.com</a></p>
 </section>
 <section class="s">
   <div class="kick">More in the series</div>
@@ -339,7 +368,7 @@ def detail(b, i):
   <p style="margin-top:34px"><a class="btn g" href="/premium/">All Premium Editions</a></p>
 </section>
 </main>
-{FOOT}</body></html>'''
+{FOOT}{REVIEW_JS % b['asin']}</body></html>'''
     d = OUT / b['slug']; d.mkdir(exist_ok=True)
     (d / 'index.html').write_text(head + body)
 
@@ -359,6 +388,6 @@ if __name__ == '__main__':
         pdf = read_pdf(b); assets(b, pdf)
         print(b['slug'], b['pages'], 'стр', b['n'], 'частей', len(b['about']), 'абзаца about |', b['parts'][0][1])
     hub()
-    for i, b in enumerate(BOOKS): detail(b, i)
+    for i, b in enumerate(BOOKS): detail(b, i); alias(b)
     sitemap()
     print('ok', sum(f.stat().st_size for f in OUT.rglob('*') if f.is_file()) // 1000, 'KB')
