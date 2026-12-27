@@ -10,10 +10,16 @@ import re, sys
 from pathlib import Path
 from PIL import Image
 
-KDP = Path('/Users/jexxx/autopapyrus-kdp')
-DEPLOY = KDP / 'site' / '_deploy'
+DEPLOY = Path(__file__).resolve().parent
+OUT = Path('/Users/jexxx/kdp/tools/aplus-batch/out')
 
 BOOKS = {   # slug на сайте: ASIN hardcover, папка премиального A+, название для alt
+    'f150': dict(asin='B0HXXWKJ8S', aplus='f150-hc', title='Ford F-150 Trivia &amp; Fun Facts', q=120),
+    'landcruiser': dict(asin='B0HX19Q4MN', aplus='landcruiser-hc', title='Land Cruiser Trivia &amp; Fun Facts', q=120),
+    'niva': dict(asin='B0HX14B4QK', aplus='niva-hc', title='Lada Niva Trivia &amp; Fun Facts', q=120),
+    'tacoma': dict(asin='B0HQ4XMNY1', aplus='tacoma-hc', title='Toyota Tacoma Trivia &amp; Fun Facts'),
+    '300zx': dict(asin='B0HQ5DSC9X', aplus='z32-hc', title='300ZX Trivia &amp; Fun Facts'),
+    'boxster': dict(asin='B0HXY1C5RL', aplus='boxster-hc', title='Porsche Boxster Trivia &amp; Fun Facts', q=120),
     'supra': dict(asin='B0HN5DKVJP', aplus='supra-hc', title='Toyota Supra Trivia &amp; Fun Facts'),
     'miata': dict(asin='B0HN5TTNRS', aplus='miata-hc', title='Mazda MX-5 Miata Trivia &amp; Fun Facts'),
     'wrx': dict(asin='B0HNN72HXM', aplus='wrx-hc', title='Subaru WRX Trivia &amp; Fun Facts'),
@@ -33,7 +39,7 @@ s = page.read_text()
 
 apd = DEPLOY / 'aplus' / slug
 for n, key in [(1, 'hero'), (3, 'sample')]:
-    im = Image.open(KDP / 'aplus-batch' / 'out' / B['aplus'] / f'module{n}_{key}.png').convert('RGB')
+    im = Image.open(OUT / B['aplus'] / f'module{n}_{key}.png').convert('RGB')
     im.save(apd / f'hc-{n}.jpg', 'JPEG', quality=84, optimize=True, progressive=True)
 
 url = f'https://www.amazon.com/dp/{B["asin"]}'
@@ -42,6 +48,7 @@ btn = f'<a class="btn ghost hc" href="{url}" target="_blank" rel="noopener">Hard
 STYLE = ('<style>#hardcover .aplus-banners{max-width:900px;margin:40px auto 0;display:flex;flex-direction:column;gap:22px}'
          '#hardcover .aplus-banners img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);'
          'box-shadow:0 22px 44px -28px rgba(29,33,48,.42)}#hardcover .buy{margin-top:30px;display:flex;justify-content:center}</style>')
+TXT = 'The questions of the paperback and thirty more, 120 in all, in a full-colour, matte-finish hardcover. Every part opens with its own full-page image.' if B.get('q') == 120 else 'The same ninety verified questions in a full-colour, matte-finish hardcover — and every part opens with its own full-page image.'
 section = f'''<section id="hardcover">
   {STYLE}
   <div class="wrap">
@@ -49,7 +56,7 @@ section = f'''<section id="hardcover">
       <div class="kicker">Hardcover edition</div>
       <h2>Also in hardcover</h2>
       <div class="rule" style="margin-left:auto;margin-right:auto"></div>
-      <p class="sub" style="margin-left:auto;margin-right:auto">The same ninety verified questions in a full-colour, matte-finish hardcover — and every part opens with its own full-page image.</p>
+      <p class="sub" style="margin-left:auto;margin-right:auto">{TXT}</p>
     </div>
     <div class="aplus-banners">
       <img src="/aplus/{slug}/hc-1.jpg" alt="{B['title']} hardcover — front cover and features" loading="lazy">
