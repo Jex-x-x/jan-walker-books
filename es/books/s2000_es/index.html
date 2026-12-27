@@ -83,19 +83,20 @@ footer a{color:var(--muted);margin-right:18px}
 
 <main class="wrap" id="review" style="text-align:center;padding:48px 0 70px">
 <img src="/es/books/s2000_es/cover.jpg" alt="Honda S2000 Trivia y Curiosidades" width="260" style="border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.5)">
+<p class="cta" style="justify-content:center;margin-top:28px"><a class="btn" href="https://www.amazon.es/dp/B0HXXYD6PL" target="_blank" rel="noopener">Tapa blanda en Amazon</a><a class="btn g" href="https://www.amazon.es/dp/B0HV9P8XKY" target="_blank" rel="noopener">Edición Kindle</a></p>
 <div class="kick" style="margin-top:28px">¿Ya lo has leído?</div>
 <h1 style="font-size:clamp(28px,5vw,44px)">Cuéntaselo al próximo lector</h1>
 <p class="lede" style="max-width:52ch;margin:14px auto 26px">Una frase sincera sobre la parte que más te gustó ayuda a este libro más que cualquier anuncio. ¿Has encontrado un error? Eso importa todavía más: las correcciones llegan a la próxima edición.</p>
-<p><a id="rv" class="btn" href="https://www.amazon.es/s?k=Honda+S2000+Trivia+y+Curiosidades" rel="noopener">Deja una reseña en amazon.es</a></p>
+<p><a id="rv" class="btn" href="https://www.amazon.es/dp/B0HXXYD6PL#customerReviews" rel="noopener">Deja una reseña en amazon.es</a></p>
 </main>
 <footer><div class="wrap"><a href="/">Jan Walker Books</a><a href="/premium/">Premium Editions</a><a href="https://www.amazon.com/Jan-Walker/e/B0H3W7P7KR" target="_blank" rel="noopener">Página del autor en Amazon</a><a href="https://www.youtube.com/@JanWalkerBooks" target="_blank" rel="noopener">YouTube</a>
 <p style="margin-top:14px">Publicaciones independientes y no oficiales. Todas las imágenes de estos libros son ilustraciones generadas con IA.</p></div></footer>
 <script>
-(function(){var ASIN="Honda+S2000+Trivia+y+Curiosidades",HOME="es";
+(function(){var ASIN="B0HXXYD6PL",HOME="es";
 var REG={US:'com',GB:'co.uk',DE:'de',AT:'de',CH:'de',FR:'fr',BE:'fr',ES:'es',IT:'it',NL:'nl',PL:'pl',SE:'se',AU:'com.au',NZ:'com.au',CA:'ca',JP:'co.jp',BR:'com.br',MX:'com.mx',IN:'in'};
 var LNG={de:'de',fr:'fr',es:'es',it:'it',nl:'nl',pl:'pl',sv:'se',ja:'co.jp',pt:'com.br'};
 var d=HOME;try{var l=(navigator.languages&&navigator.languages[0])||navigator.language||'',p=l.split('-');
 if(p[1]&&REG[p[1].toUpperCase()])d=REG[p[1].toUpperCase()];else if(LNG[p[0]])d=LNG[p[0]];}catch(e){}
-var a=document.getElementById('rv');a.href='https://www.amazon.'+d+'/s?k='+ASIN;a.textContent='Deja una reseña en amazon.'+d;
+var a=document.getElementById('rv');a.href='https://www.amazon.'+d+'/dp/'+ASIN+'#customerReviews';a.textContent='Deja una reseña en amazon.'+d;
 if(location.search.indexOf('r=1')!==-1){var send=function(){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'qr'+location.pathname.replace(/\/$/,''),title:'QR из книги',event:true});else setTimeout(send,1200)};send()}})();
 </script></body></html>
