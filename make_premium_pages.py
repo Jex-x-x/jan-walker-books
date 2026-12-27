@@ -268,12 +268,15 @@ if(location.search.indexOf('r=')!==-1){var send=function(){if(window.goatcounter
 </script>'''
 
 
-def alias(b):   # папка книги не совпала с адресом страницы (p911 → 911, z32 → 300zx): переадресация с сохранением ?r=1#review
-    if b['pre'] == b['slug']: return
-    d = OUT / b['pre']; d.mkdir(exist_ok=True); u = f"/premium/{b['slug']}/"
-    (d / 'index.html').write_text(f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>{b["title"]} Trivia</title><link rel="canonical" href="https://janwalkerbooks.com{u}">
-<script>location.replace("{u}"+location.search+(location.hash||"#review"))</script><noscript><meta http-equiv="refresh" content="0;url={u}#review"></noscript><a href="{u}#review">Continue</a></html>''')
-    print('переадресация', b['pre'], '→', b['slug'])
+def redirect(path, to, title):   # адрес из напечатанного QR → настоящая страница, с сохранением ?r=1#review
+    d = DEPLOY / path; d.mkdir(parents=True, exist_ok=True)
+    (d / 'index.html').write_text(f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>{title} Trivia</title><link rel="canonical" href="https://janwalkerbooks.com{to}">
+<script>location.replace("{to}"+location.search+(location.hash||"#review"))</script><noscript><meta http-equiv="refresh" content="0;url={to}#review"></noscript><a href="{to}#review">Continue</a></html>''')
+    print('переадресация', path, '→', to)
+
+
+def alias(b):   # папка книги не совпала с адресом страницы: p911 → 911, z32 → 300zx
+    if b['pre'] != b['slug']: redirect(f"premium/{b['pre']}", f"/premium/{b['slug']}/", b['title'])
 
 
 def px(f): w, h = Image.open(f).size; return f'width="{w}" height="{h}"'   # размеры заранее: иначе переход к #review съезжает
@@ -389,5 +392,6 @@ if __name__ == '__main__':
         print(b['slug'], b['pages'], 'стр', b['n'], 'частей', len(b['about']), 'абзаца about |', b['parts'][0][1])
     hub()
     for i, b in enumerate(BOOKS): detail(b, i); alias(b)
+    for a, to, t in (('books/jdm', '/books/japanese-car/', 'Japanese Cars'), ('books/z32', '/books/300zx/', '300ZX')): redirect(a, to, t)   # QR мягких jdm-new и z32-new (27.12.2026)
     sitemap()
     print('ok', sum(f.stat().st_size for f in OUT.rglob('*') if f.is_file()) // 1000, 'KB')

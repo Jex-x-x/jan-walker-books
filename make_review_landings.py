@@ -6,7 +6,7 @@ import make_premium_pages as m
 
 # путь из QR в книге → (слаг /premium/, ASIN твёрдой)
 LAND = {'p911': ('911', 'B0HSVN115H'), 'corvette': ('corvette', 'B0HSSSMJ4F'), 'gt40': ('gt40', 'B0HTC55HXQ'),
-        'viper': ('viper', 'B0HTCDZ6LL'), 'z32': ('300zx', 'B0HQ5DSC9X'),
+        'viper': ('viper', 'B0HTCDZ6LL'),
         'charger': ('charger', 'B0HV2YN3LV'), 'challenger': ('challenger', 'B0HV33814W'),
         '356': ('356', 'B0HWFHNC86'), 'thunderbird': ('thunderbird', 'B0HWFMKB3W')}
 JS = '''<script>
