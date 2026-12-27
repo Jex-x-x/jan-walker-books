@@ -21,7 +21,7 @@ FONTS = Path('/Users/jexxx/kdp/tools/covers/fonts/ofl/static')
 # slug (адрес /premium/<slug>/), папка издания, название, подзаголовок, ASIN твёрдой, страница стандартной книги, крючок
 BOOKS = [
  dict(slug='niva', d=KB/'niva/premium', pre='niva', title='Lada Niva', asin='B0HX14B4QK', std='niva', q=120, new=True,
-      sub="What You Probably Didn't Know About the Village 4x4 That Went to Dakar and the North Pole",
+      sub="What You Probably Didn't Know About the 4x4 That Outlived the Soviet Union",
       hook='Built for village mud, it went to Dakar.'),
  dict(slug='landcruiser', d=KB/'landcruiser/premium', pre='landcruiser', title='Land Cruiser', asin='B0HX19Q4MN', std='landcruiser', q=120, new=True,
       sub="What You Probably Didn't Know About the Off-Roader That Climbed a Mountain and Never Came Back Down",
@@ -91,7 +91,7 @@ for _b in BOOKS: _b['round'] = info(_b['pre'])          # новый вид тв
 def read_pdf(b):
     if b['round']:
         R = b['round']; pdf = fitz.open(R['pdf']); b['pages'] = len(pdf); b['parts'] = R['parts']
-        b['about'] = [R['pack']['story'], R['pack']['ask']]
+        b['about'] = [R['pack']['story'].replace('Ninety questions', 'One hundred and twenty questions') if R['n'] == 120 else R['pack']['story'], R['pack']['ask']]   # тексты из мягкой, там 90
         return pdf
     pdf = fitz.open(str(b['d'] / f"{b['pre']}-hc-interior-KDP.pdf"))
     b['pages'] = len(pdf)
