@@ -392,6 +392,6 @@ if __name__ == '__main__':
         print(b['slug'], b['pages'], 'стр', b['n'], 'частей', len(b['about']), 'абзаца about |', b['parts'][0][1])
     hub()
     for i, b in enumerate(BOOKS): detail(b, i); alias(b)
-    for a, to, t in (('books/jdm', '/books/japanese-car/', 'Japanese Cars'), ('books/z32', '/books/300zx/', '300ZX')): redirect(a, to, t)   # QR мягких jdm-new и z32-new (27.12.2026)
+    for a, to, t in (('books/jdm', '/books/japanese-car/', 'Japanese Cars'), ('books/z32', '/books/300zx/', '300ZX'), ('premium/countach', '/books/countach/', 'Countach')): redirect(a, to, t)   # QR мягких jdm-new и z32-new (27.12.2026)
     sitemap()
     print('ok', sum(f.stat().st_size for f in OUT.rglob('*') if f.is_file()) // 1000, 'KB')
