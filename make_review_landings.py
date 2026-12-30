@@ -52,7 +52,7 @@ for slug, title in SOON.items():
 <div class="kick" style="margin-top:28px">Already read it?</div>
 <h1 style="font-size:clamp(28px,5vw,44px)">Tell the next reader</h1>
 <p class="lede" style="max-width:52ch;margin:14px auto 26px">One honest sentence about the part you enjoyed helps this book more than any amount of advertising. Found an error? That matters even more: corrections reach the next edition.</p>
-<p><a class="btn" href="https://www.amazon.com/Jan-Walker/e/B0H3W7P7KR" rel="noopener">Find the book on Amazon</a></p>
+<p><a class="btn" href="https://www.etsy.com/shop/JanWalkerStore" rel="noopener">Bought it on Etsy? Leave a review there</a></p>
 </main>
 {m.FOOT}</body></html>'''
         out = m.DEPLOY / path; out.mkdir(parents=True, exist_ok=True)
