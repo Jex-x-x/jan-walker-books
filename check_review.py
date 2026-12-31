@@ -15,9 +15,11 @@ for f in [*root.glob('books/*/index.html'), *root.glob('de/books/*/index.html'),
         bad.append(str(f.relative_to(root).parent))
 # твёрдые: QR ведёт на /premium/<папка книги>/?r=1#review (27.12.2026: p911 и z32 были 404, блока отзыва не было ни у одной)
 import make_premium_pages as m
+from unsell import DEAD
 for b in m.BOOKS:
     f = root / 'premium' / b['slug'] / 'index.html'; a = root / 'premium' / b['pre'] / 'index.html'
-    if not f.exists() or 'id="review"' not in f.read_text() or f"ASIN=\"{b['asin']}\"" not in f.read_text() or not a.exists(): bad.append(f"premium/{b['pre']}")
+    want = "path:'qr'" if b['asin'] in DEAD else f"ASIN=\"{b['asin']}\""     # снята с продажи (unsell.py): без кнопки Amazon, но блок и подсчёт QR обязаны быть
+    if not f.exists() or 'id="review"' not in f.read_text() or want not in f.read_text() or not a.exists(): bad.append(f"premium/{b['pre']}")
 if bad:
     print('НЕТ кнопки отзыва или подсчёта QR:', ' '.join(sorted(bad)))
     sys.exit(1)

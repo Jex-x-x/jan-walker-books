@@ -204,7 +204,7 @@ footer .reader a.tk:hover { color: #ff7a33; border-bottom-color: #ff7a33; }
     <a href="/#quiz">The Exam</a>
     <a href="/#garage">Cars &amp; Trucks</a>
     <a href="/#family">Family Table</a>
-    <a class="cta" href="https://www.amazon.com/dp/B0HKVWQPBF" target="_blank" rel="noopener">Get the book</a>
+
   </div>
 </nav>
 
@@ -223,11 +223,6 @@ footer .reader a.tk:hover { color: #ff7a33; border-bottom-color: #ff7a33; }
         <div class="spec"><div class="num">10</div><div class="lbl">Themed parts</div></div>
         <div class="spec"><div class="num">112</div><div class="lbl">Pages</div></div>
       </div>
-      <div class="buy">
-        <a class="btn primary" href="https://www.amazon.com/dp/B0HKVWQPBF" target="_blank" rel="noopener">Paperback on Amazon</a>
-        <a class="btn ghost" href="https://www.amazon.com/dp/B0GX2WLP2B" target="_blank" rel="noopener">Kindle edition</a>
-      </div>
-      <div class="note">Ships worldwide from Amazon · Great as a gift</div>
     </div>
   </div>
 </header>
@@ -285,7 +280,7 @@ footer .reader a.tk:hover { color: #ff7a33; border-bottom-color: #ff7a33; }
 <button class="opt"><span class="tag">C</span><span>Ask me again after lunch</span></button>
 <button class="opt"><span class="tag">D</span><span>Paint it red</span></button></div>
         <div class="stamp" id="stamp"></div>
-        <div class="reveal" id="reveal">He had a point. The car was hard as a board and terribly loud. So they went on in secret and made it more civilized. In the spring of 1975 he liked it.<br><b>There are 89 more where that came from.</b> <a href="https://www.amazon.com/dp/B0GX2WLP2B" target="_blank" rel="noopener">Get Golf GTI Trivia &amp; Fun Facts on Amazon &rarr;</a> or <a href="/#quiz">take the full entrance exam &rarr;</a></div>
+        <div class="reveal" id="reveal">He had a point. The car was hard as a board and terribly loud. So they went on in secret and made it more civilized. In the spring of 1975 he liked it.<br><b>There are 89 more where that came from.</b> <a href="/#quiz">take the full entrance exam &rarr;</a></div>
       </div>
     </div>
   </div>
@@ -359,11 +354,7 @@ footer .reader a.tk:hover { color: #ff7a33; border-bottom-color: #ff7a33; }
       <div class="rule" style="margin-left:auto;margin-right:auto"></div>
     </div>
     <p class="rv-lead">One honest sentence about the part you enjoyed helps this book more than any amount of advertising. Found an error? That matters even more — write to <a href="mailto:hello@janwalkerbooks.com">hello@janwalkerbooks.com</a> and it reaches the next edition.</p>
-    <div class="rv-btns">
-      <div id="rv-main"></div>
-      <button type="button" class="rv-more" id="rv-more">Bought it in another store?</button>
-      <div class="rv-all" id="rv-all" hidden></div>
-    </div>
+    <div class="rv-btns"><a class="btn" href="mailto:hello@janwalkerbooks.com">Write to me</a></div>
   </div>
 </section>
 <style>
@@ -383,7 +374,7 @@ footer .reader a.tk:hover { color: #ff7a33; border-bottom-color: #ff7a33; }
 </style>
 <script>
 (function () {
-  var ASIN = "B0HKVWQPBF", HC = "", HOME = "com", LBL = "Leave a review on", FMT = ["Paperback","Premium hardcover","Which edition did you read?"];
+  var ASIN = "", HC = "", HOME = "com", LBL = "Leave a review on", FMT = ["Paperback","Premium hardcover","Which edition did you read?"];
   var STORES = [["com","United States"],["co.uk","United Kingdom"],["de","Deutschland"],["fr","France"],["es","España"],["it","Italia"],["nl","Nederland"],["pl","Polska"],["se","Sverige"],["com.au","Australia"],["ca","Canada"],["co.jp","日本"],["com.br","Brasil"],["com.mx","México"],["in","India"]];
   // Витрину определяем по языку браузера: 'de-AT' -> AT -> amazon.de. Если региона
   // нет ('de') — берём язык. Не угадали — читатель раскроет полный список.
@@ -407,23 +398,7 @@ footer .reader a.tk:hover { color: #ff7a33; border-bottom-color: #ff7a33; }
   // постороннюю книгу — то есть тупик зависит от читателя, а не от адреса.
   // На карточке Amazon сам решает, что показать, и кнопка «Write a customer
   // review» там своя. Тупика не бывает никогда.
-  function url(d, a) { return 'https://www.amazon.' + d + '/dp/' + (a || ASIN) + '#customerReviews'; }
-  var mine = pick();
-  var name = (STORES.filter(function (s) { return s[0] === mine; })[0] || ['com','United States'])[1];
-  // Твёрдая Premium — отдельная книга со своим номером: у книги с твёрдой две кнопки,
-  // порядок по метке QR (?r=hc — QR из твёрдой, твёрдая первой).
   var HCMODE = location.search.indexOf('r=hc') !== -1;
-  var main = HC ? (HCMODE ? [[HC, FMT[1]], [ASIN, FMT[0]]] : [[ASIN, FMT[0]], [HC, FMT[1]]]) : [[ASIN, '']];
-  document.getElementById('rv-main').innerHTML = (HC ? '<p class="rv-which">' + FMT[2] + '</p>' : '') +
-    main.map(function (m, i) {
-      return '<a class="btn' + (i === 0 ? ' primary' : '') + '" href="' + url(mine, m[0]) + '" rel="noopener">' +
-        (m[1] ? m[1] + ' &middot; amazon.' + mine : LBL + ' amazon.' + mine) + '</a>';
-    }).join('');
-  document.getElementById('rv-all').innerHTML = STORES.filter(function (s) { return s[0] !== mine; })
-    .map(function (s) { return '<a href="' + url(s[0], main[0][0]) + '" rel="noopener">amazon.' + s[0] + ' &middot; ' + s[1] + '</a>'; })
-    .join('');
-  var b = document.getElementById('rv-more'), box = document.getElementById('rv-all');
-  b.addEventListener('click', function () { box.hidden = !box.hidden; });
   // Пришли по QR из книги (?r=1) — засчитываем отдельным событием. GoatCounter
   // пишет путь без якоря, поэтому без метки скан кода не отличить от обычного
   // захода, и мерить эффект приёма было бы нечем.

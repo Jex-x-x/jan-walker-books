@@ -207,7 +207,7 @@ footer .reader a.tk:hover { color: #ff7a33; border-bottom-color: #ff7a33; }
     <a href="/#quiz">Quiz</a>
     <a href="/#garage">Autos &amp; Trucks</a>
     <a href="/#family">Family Table</a>
-    <a class="cta" href="https://www.amazon.de/dp/B0HX12N5Z7" target="_blank" rel="noopener">Zum Buch</a>
+
   </div>
 </nav>
 
@@ -233,11 +233,6 @@ footer .reader a.tk:hover { color: #ff7a33; border-bottom-color: #ff7a33; }
           <span class="vopt on" aria-current="true">Deutsch</span>
         </div>
       </div>
-      <div class="buy">
-        <a class="btn primary" href="https://www.amazon.de/dp/B0HX12N5Z7" target="_blank" rel="noopener">Taschenbuch bei Amazon</a>
-        <a class="btn ghost" href="https://www.amazon.de/dp/B0HX11XJ9W" target="_blank" rel="noopener">Kindle-Ausgabe</a>
-      </div>
-      <div class="note">Weltweiter Versand über Amazon · Ein gutes Geschenk</div>
     </div>
   </div>
 </header>
@@ -297,7 +292,7 @@ footer .reader a.tk:hover { color: #ff7a33; border-bottom-color: #ff7a33; }
 <button class="opt"><span class="tag">C</span><span>Die Fahrt durch die Waschanlage</span></button>
 <button class="opt"><span class="tag">D</span><span>Die Fahrt bei starkem Regen</span></button></div>
         <div class="stamp" id="stamp"></div>
-        <div class="reveal" id="reveal">Das Dach bestand aus zwei Teilen und wog 6 kg. Laut Car and Driver ließ es sich auch gegen richtig schlechtes Wetter abdichten. Bürsten waren eine andere Sache.<br><b>Neunundachtzig weitere warten im Buch.</b> <a href="https://www.amazon.de/dp/B0HX12N5Z7" target="_blank" rel="noopener">Porsche Boxster Trivia bei Amazon holen &rarr;</a></div>
+        <div class="reveal" id="reveal">Das Dach bestand aus zwei Teilen und wog 6 kg. Laut Car and Driver ließ es sich auch gegen richtig schlechtes Wetter abdichten. Bürsten waren eine andere Sache.<br><b>Neunundachtzig weitere warten im Buch.</b></div>
       </div>
     </div>
   </div>
@@ -344,11 +339,7 @@ footer .reader a.tk:hover { color: #ff7a33; border-bottom-color: #ff7a33; }
       <div class="rule" style="margin-left:auto;margin-right:auto"></div>
     </div>
     <p class="rv-lead">Ein ehrlicher Satz darüber, was Ihnen gefallen hat, hilft diesem Buch mehr als jede Werbung. Einen Fehler gefunden? Das zählt noch mehr — Korrekturen kommen in die nächste Auflage.</p>
-    <div class="rv-btns">
-      <div id="rv-main"></div>
-      <button type="button" class="rv-more" id="rv-more">Woanders gekauft?</button>
-      <div class="rv-all" id="rv-all" hidden></div>
-    </div>
+    <div class="rv-btns"><a class="btn" href="mailto:hello@janwalkerbooks.com">Schreiben Sie mir</a></div>
   </div>
 </section>
 <style>
@@ -368,7 +359,7 @@ footer .reader a.tk:hover { color: #ff7a33; border-bottom-color: #ff7a33; }
 </style>
 <script>
 (function () {
-  var ASIN = "B0HX12N5Z7", HC = "", HOME = "de", LBL = "Rezension schreiben auf", FMT = ["","",""];
+  var ASIN = "", HC = "", HOME = "de", LBL = "Rezension schreiben auf", FMT = ["","",""];
   var STORES = [["com","United States"],["co.uk","United Kingdom"],["de","Deutschland"],["fr","France"],["es","España"],["it","Italia"],["nl","Nederland"],["pl","Polska"],["se","Sverige"],["com.au","Australia"],["ca","Canada"],["co.jp","日本"],["com.br","Brasil"],["com.mx","México"],["in","India"]];
   // Витрину определяем по языку браузера: 'de-AT' -> AT -> amazon.de. Если региона
   // нет ('de') — берём язык. Не угадали — читатель раскроет полный список.
@@ -392,23 +383,7 @@ footer .reader a.tk:hover { color: #ff7a33; border-bottom-color: #ff7a33; }
   // постороннюю книгу — то есть тупик зависит от читателя, а не от адреса.
   // На карточке Amazon сам решает, что показать, и кнопка «Write a customer
   // review» там своя. Тупика не бывает никогда.
-  function url(d, a) { return 'https://www.amazon.' + d + '/dp/' + (a || ASIN) + '#customerReviews'; }
-  var mine = pick();
-  var name = (STORES.filter(function (s) { return s[0] === mine; })[0] || ['com','United States'])[1];
-  // Твёрдая Premium — отдельная книга со своим номером: у книги с твёрдой две кнопки,
-  // порядок по метке QR (?r=hc — QR из твёрдой, твёрдая первой).
   var HCMODE = location.search.indexOf('r=hc') !== -1;
-  var main = HC ? (HCMODE ? [[HC, FMT[1]], [ASIN, FMT[0]]] : [[ASIN, FMT[0]], [HC, FMT[1]]]) : [[ASIN, '']];
-  document.getElementById('rv-main').innerHTML = (HC ? '<p class="rv-which">' + FMT[2] + '</p>' : '') +
-    main.map(function (m, i) {
-      return '<a class="btn' + (i === 0 ? ' primary' : '') + '" href="' + url(mine, m[0]) + '" rel="noopener">' +
-        (m[1] ? m[1] + ' &middot; amazon.' + mine : LBL + ' amazon.' + mine) + '</a>';
-    }).join('');
-  document.getElementById('rv-all').innerHTML = STORES.filter(function (s) { return s[0] !== mine; })
-    .map(function (s) { return '<a href="' + url(s[0], main[0][0]) + '" rel="noopener">amazon.' + s[0] + ' &middot; ' + s[1] + '</a>'; })
-    .join('');
-  var b = document.getElementById('rv-more'), box = document.getElementById('rv-all');
-  b.addEventListener('click', function () { box.hidden = !box.hidden; });
   // Пришли по QR из книги (?r=1) — засчитываем отдельным событием. GoatCounter
   // пишет путь без якоря, поэтому без метки скан кода не отличить от обычного
   // захода, и мерить эффект приёма было бы нечем.
