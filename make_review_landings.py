@@ -40,15 +40,16 @@ for path, (slug, asin) in LAND.items():
 
 # Новые книги до выхода (ASIN ещё нет): QR в книге уже напечатан, страница обязана открываться; ведёт на автора.
 # Вышла на Amazon -> убрать отсюда и завести в LAND / make_premium_pages.BOOKS (30.12.2026)
-SOON = {'c10': 'Chevy C10', 'bmw': 'BMW', 'subaru': 'Subaru', 'transam': 'Pontiac Trans Am', 'cadillac': 'Cadillac', 'beetle': 'Volkswagen Beetle', 'chevelle': 'Chevrolet Chevelle', 'vwbus': 'Volkswagen Bus', 'mini': 'Mini Cooper', 'm3': 'BMW M3', 'corolla': 'Toyota Corolla', 'camry': 'Toyota Camry', 'defender': 'Land Rover Defender', 'fjcruiser': 'Toyota FJ Cruiser', 'jeep': 'Jeep'}
+SOON = {'c10': 'Chevy C10', 'bmw': 'Ultimate BMW Challenge', 'subaru': 'Ultimate Subaru Challenge', 'transam': 'Pontiac Trans Am', 'cadillac': 'Ultimate Cadillac Challenge', 'beetle': 'Volkswagen Beetle', 'chevelle': 'Chevrolet Chevelle', 'vwbus': 'Volkswagen Bus', 'mini': 'Mini Cooper', 'm3': 'BMW M3', 'corolla': 'Toyota Corolla', 'camry': 'Toyota Camry', 'defender': 'Land Rover Defender', 'fjcruiser': 'Toyota FJ Cruiser', 'jeep': 'Jeep'}
 for slug, title in SOON.items():
+    full = title if title.startswith('Ultimate') else f'{title} Trivia & Fun Facts'
     for path in (f'premium/{slug}', f'books/{slug}'):
-        head = m.HEAD.format(title=f'{title} Trivia & Fun Facts: leave a review — Jan Walker', css=m.CSS, path=f'/{path}/', ogt='website',
+        head = m.HEAD.format(title=f'{full}: leave a review — Jan Walker', css=m.CSS, path=f'/{path}/', ogt='website',
                              desc='Read it? One honest sentence helps the next reader find this book.', img=f'/premium/img/{slug}/front.jpg',
                              extra='<meta name="robots" content="noindex">\n')
         body = f'''<body>{m.NAV}
 <main id="review" class="wrap" style="text-align:center;padding:48px 0 70px">
-<img src="/premium/img/{slug}/front-s.jpg" alt="{title} Trivia &amp; Fun Facts" width="260" style="border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.5)">
+<img src="/premium/img/{slug}/front-s.jpg" alt="{full.replace('&', '&amp;')}" width="260" style="border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.5)">
 <div class="kick" style="margin-top:28px">Already read it?</div>
 <h1 style="font-size:clamp(28px,5vw,44px)">Tell the next reader</h1>
 <p class="lede" style="max-width:52ch;margin:14px auto 26px">One honest sentence about the part you enjoyed helps this book more than any amount of advertising. Found an error? That matters even more: corrections reach the next edition.</p>
