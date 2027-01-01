@@ -40,7 +40,7 @@ for path, (slug, asin) in LAND.items():
 
 # Новые книги до выхода (ASIN ещё нет): QR в книге уже напечатан, страница обязана открываться; ведёт на автора.
 # Вышла на Amazon -> убрать отсюда и завести в LAND / make_premium_pages.BOOKS (30.12.2026)
-SOON = {'beetle': 'Volkswagen Beetle', 'chevelle': 'Chevrolet Chevelle', 'mini': 'Mini Cooper', 'm3': 'BMW M3', 'corolla': 'Toyota Corolla', 'camry': 'Toyota Camry', 'defender': 'Land Rover Defender', 'fjcruiser': 'Toyota FJ Cruiser', 'jeep': 'Jeep'}
+SOON = {'beetle': 'Volkswagen Beetle', 'chevelle': 'Chevrolet Chevelle', 'vwbus': 'Volkswagen Bus', 'mini': 'Mini Cooper', 'm3': 'BMW M3', 'corolla': 'Toyota Corolla', 'camry': 'Toyota Camry', 'defender': 'Land Rover Defender', 'fjcruiser': 'Toyota FJ Cruiser', 'jeep': 'Jeep'}
 for slug, title in SOON.items():
     for path in (f'premium/{slug}', f'books/{slug}'):
         head = m.HEAD.format(title=f'{title} Trivia & Fun Facts: leave a review — Jan Walker', css=m.CSS, path=f'/{path}/', ogt='website',
