@@ -59,3 +59,6 @@ for slug, title in SOON.items():
         out = m.DEPLOY / path; out.mkdir(parents=True, exist_ok=True)
         (out / 'index.html').write_text('<!doctype html>\n<html lang="en">\n' + head + body)
         print('ok', out)
+
+import subprocess, sys   # страницы переписаны: вернуть на них кнопку Etsy, обновить главную и /personal/ (02.01.2027)
+subprocess.run([sys.executable, str(m.DEPLOY / 'make_personal_block.py')], check=True)
