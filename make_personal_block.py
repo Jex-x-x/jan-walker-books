@@ -1,3 +1,4 @@
+raise SystemExit('СТАРЫЙ САЙТ, затрёт новый. Теперь: zsh ~/kdp/marketing/site/v3/site.sh')
 #!/usr/bin/env python3
 """Personal Edition на сайте (Ян 12.12.2026): блок на страницах книг и карточка на главной.
 Источник: /Users/jexxx/janwalker-etsy/personal_book/etsy/listings.json (slug -> {etsy, price_eur, live}); конвейер персональной

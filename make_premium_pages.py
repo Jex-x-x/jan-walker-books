@@ -385,6 +385,7 @@ def sitemap():
 
 
 if __name__ == '__main__':
+    raise SystemExit('СТАРЫЙ САЙТ, затрёт новый. Теперь: zsh ~/kdp/marketing/site/v3/site.sh')
     OUT.mkdir(exist_ok=True)
     fonts()
     for b in BOOKS:
